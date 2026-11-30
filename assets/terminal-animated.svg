@@ -1,0 +1,135 @@
+<svg viewBox="0 0 1000 410" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="termBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814" />
+      <stop offset="100%" stop-color="#0B1224" />
+    </linearGradient>
+    <linearGradient id="termSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </linearGradient>
+    <filter id="tNeon" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .sheen { animation: sheenMove 6s ease-in-out infinite; }
+    .cursor { animation: blinkCur 0.9s step-end infinite; }
+
+    /* 14s staggered terminal playback loop */
+    .l1  { animation: show1  14s linear infinite; }
+    .l2  { animation: show2  14s linear infinite; }
+    .l3  { animation: show3  14s linear infinite; }
+    .l4  { animation: show4  14s linear infinite; }
+    .l5  { animation: show5  14s linear infinite; }
+    .l6  { animation: show6  14s linear infinite; }
+    .l7  { animation: show7  14s linear infinite; }
+    .l8  { animation: show8  14s linear infinite; }
+    .l9  { animation: show9  14s linear infinite; }
+    .l10 { animation: show10 14s linear infinite; }
+    .l11 { animation: show11 14s linear infinite; }
+    .l12 { animation: show12 14s linear infinite; }
+
+    @keyframes sheenMove {
+      0% { transform: translateX(-260px); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translateX(1100px); opacity: 0; }
+    }
+    @keyframes blinkCur {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    @keyframes show1  { 0%, 2%  { opacity: 0; } 5%, 94%  { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes show2  { 0%, 8%  { opacity: 0; } 11%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes show3  { 0%, 15% { opacity: 0; } 18%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes show4  { 0%, 22% { opacity: 0; } 25%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes show5  { 0%, 29% { opacity: 0; } 32%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes show6  { 0%, 36% { opacity: 0; } 39%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes show7  { 0%, 44% { opacity: 0; } 47%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes show8  { 0%, 52% { opacity: 0; } 55%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes show9  { 0%, 60% { opacity: 0; } 63%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes show10 { 0%, 68% { opacity: 0; } 71%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes show11 { 0%, 75% { opacity: 0; } 78%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes show12 { 0%, 82% { opacity: 0; } 85%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+  </style>
+
+  
+  <rect width="1000" height="410" rx="16" fill="url(#termBg)" stroke="#1E293B" stroke-width="1.5" />
+  <rect class="sheen" x="0" y="0" width="220" height="410" fill="url(#termSheen)" />
+
+  
+  <rect width="1000" height="42" rx="16" fill="#0F172A" />
+  <line x1="0" y1="42" x2="1000" y2="42" stroke="#1E293B" stroke-width="1" />
+  <circle cx="24" cy="21" r="6" fill="#EF4444" />
+  <circle cx="44" cy="21" r="6" fill="#F59E0B" />
+  <circle cx="64" cy="21" r="6" fill="#10B981" />
+  <text x="500" y="26" text-anchor="middle" fill="#94A3B8" font-family="&#39;Consolas&#39;, monospace" font-size="13" font-weight="700" letter-spacing="1">
+    ziad@aodv-engine:~/AODV-Simulation — g++ -std=c++17
+  </text>
+
+  
+  <g font-family="&#39;Consolas&#39;, &#39;Fira Code&#39;, monospace" font-size="13.5">
+    <text class="l1" x="26" y="76">
+      <tspan fill="#34D399" font-weight="700">$</tspan>
+      <tspan fill="#F8FAFC"> g++ -std=c++17 *.cpp -o aodv_sim &amp;&amp; ./aodv_sim</tspan>
+    </text>
+
+    <text class="l2" x="26" y="102" fill="#64748B">--- Running AODV Discrete Event Simulation ---</text>
+
+    <text class="l3" x="26" y="128">
+      <tspan fill="#38BDF8" font-weight="700">[Step 1]</tspan>
+      <tspan fill="#E2E8F0"> A ---&gt; B, D  </tspan>
+      <tspan fill="#7DD3FC">(RREQ Broadcast | ReqID: 1 | Dest: F | Hops: 0)</tspan>
+    </text>
+
+    <text class="l4" x="26" y="154">
+      <tspan fill="#818CF8" font-weight="700">[Step 6]</tspan>
+      <tspan fill="#E2E8F0"> F ---&gt; C ---&gt; B ---&gt; A  </tspan>
+      <tspan fill="#A5B4FC">(RREP Unicast | DestSeq: 1 | Hops: 3)</tspan>
+    </text>
+
+    <text class="l5" x="26" y="182" fill="#475569">+------------+------------+----------+----------+-------------+</text>
+    <text class="l6" x="26" y="202" fill="#94A3B8">| Node A RT  | Dest: F    | Next: B  | Hops: 3  | Status: <tspan fill="#34D399" font-weight="700">Valid</tspan>  |</text>
+    <text class="l6" x="26" y="222" fill="#475569">+------------+------------+----------+----------+-------------+</text>
+
+    <text class="l7" x="26" y="250">
+      <tspan fill="#FBBF24" font-weight="700">[DATA]</tspan>
+      <tspan fill="#FEF3C7"> Delivered: "Hello F" via Primary Path (A -&gt; B -&gt; C -&gt; F)</tspan>
+    </text>
+
+    <text class="l8" x="26" y="278">
+      <tspan fill="#EF4444" font-weight="700">[LINK BREAK]</tspan>
+      <tspan fill="#FCA5A5"> Connection B x C disconnected! Triggering handleLinkFailure()...</tspan>
+    </text>
+
+    <text class="l9" x="26" y="304">
+      <tspan fill="#F87171" font-weight="700">[RERR]</tspan>
+      <tspan fill="#FEE2E2"> B ---&gt; A | Unreachable: F | DestSeq: 2 | Route marked </tspan>
+      <tspan fill="#EF4444" font-weight="700">INVALID</tspan>
+    </text>
+
+    <text class="l10" x="26" y="332">
+      <tspan fill="#34D399" font-weight="700">[RECOVERY]</tspan>
+      <tspan fill="#A7F3D0"> Fresh RREQ/RREP converged on Backup Path (A -&gt; D -&gt; E -&gt; F)</tspan>
+    </text>
+
+    <text class="l11" x="26" y="358">
+      <tspan fill="#34D399" font-weight="700">[DATA OK]</tspan>
+      <tspan fill="#ECFDF5"> Traffic resumed seamlessly with 0 dropped sessions.</tspan>
+    </text>
+
+    <text class="l12" x="26" y="388">
+      <tspan fill="#34D399" font-weight="700">$</tspan>
+      <tspan fill="#94A3B8"> waiting for next command </tspan>
+    </text>
+    <rect class="l12 cursor" x="242" y="375" width="9" height="16" rx="2" fill="#38BDF8" filter="url(#tNeon)" />
+  </g>
+</svg>

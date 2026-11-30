@@ -1,0 +1,111 @@
+<svg viewBox="0 0 1000 450" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <filter id="archGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .flow-down { stroke-dasharray: 8 8; animation: dashDown 1.6s linear infinite; }
+    .flow-side { stroke-dasharray: 6 8; animation: dashDown 2s linear infinite; }
+    .bus-t2 { stroke-dasharray: 10 10; animation: dashDown 2.2s linear infinite; }
+    .bus-t3 { stroke-dasharray: 10 10; animation: dashDown 2.0s linear infinite; }
+    .bus-t4 { stroke-dasharray: 10 10; animation: dashDown 2.4s linear infinite; }
+    .hub-pulse { animation: hubGlow 2.8s ease-in-out infinite; }
+
+    @keyframes dashDown {
+      to { stroke-dashoffset: -32; }
+    }
+    @keyframes hubGlow {
+      0%, 100% { stroke-opacity: 0.6; }
+      50% { stroke-opacity: 1; }
+    }
+  </style>
+
+  
+  <rect width="1000" height="450" rx="18" fill="url(#archBg)" stroke="#1E293B" stroke-width="1.5" />
+
+  
+  <line class="flow-down" x1="500" y1="88" x2="500" y2="122" stroke="#38BDF8" stroke-width="2.5" />
+  <line class="flow-down" x1="500" y1="184" x2="500" y2="218" stroke="#38BDF8" stroke-width="2.5" />
+
+  
+  <line class="flow-side" x1="230" y1="249" x2="290" y2="249" stroke="#60A5FA" stroke-width="2.2" />
+  <line class="flow-side" x1="710" y1="249" x2="770" y2="249" stroke="#60A5FA" stroke-width="2.2" />
+
+  
+  <path class="bus-t2" d="M 430 280 L 430 312 L 175 312 L 175 344" fill="none" stroke="#34D399" stroke-width="2.5" />
+  <path class="bus-t3" d="M 500 280 L 500 344" fill="none" stroke="#FBBF24" stroke-width="2.5" />
+  <path class="bus-t4" d="M 570 280 L 570 312 L 825 312 L 825 344" fill="none" stroke="#F87171" stroke-width="2.5" />
+
+  
+  <g transform="translate(290, 26)">
+    <rect width="420" height="62" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-width="1.8" filter="url(#archGlow)" />
+    <text x="210" y="28" text-anchor="middle" fill="#F8FAFC" font-family="&#39;Consolas&#39;, monospace" font-size="15" font-weight="700">main.cpp</text>
+    <text x="210" y="48" text-anchor="middle" fill="#7DD3FC" font-family="&#39;Segoe UI&#39;, Arial, sans-serif" font-size="12">Interactive Console Interface &amp; 6-Stage Demo</text>
+  </g>
+
+  
+  <g transform="translate(290, 122)">
+    <rect width="420" height="62" rx="12" fill="#0F172A" stroke="#60A5FA" stroke-width="1.6" />
+    <text x="210" y="28" text-anchor="middle" fill="#F8FAFC" font-family="&#39;Consolas&#39;, monospace" font-size="15" font-weight="700">Network.h / Network.cpp</text>
+    <text x="210" y="48" text-anchor="middle" fill="#94A3B8" font-family="&#39;Segoe UI&#39;, Arial, sans-serif" font-size="12">Topology Engine &amp; FIFO Discrete Event Queue</text>
+  </g>
+
+  
+  <g transform="translate(290, 218)">
+    <rect class="hub-pulse" width="420" height="62" rx="12" fill="#132238" stroke="#38BDF8" stroke-width="2.2" filter="url(#archGlow)" />
+    <text x="210" y="28" text-anchor="middle" fill="#FFFFFF" font-family="&#39;Consolas&#39;, monospace" font-size="15.5" font-weight="700">Node.h / Node.cpp</text>
+    <text x="210" y="48" text-anchor="middle" fill="#BAE6FD" font-family="&#39;Segoe UI&#39;, Arial, sans-serif" font-size="12">Core Hub • Neighbors, SeqNums &amp; Seen RREQ Cache</text>
+  </g>
+
+  
+  <g transform="translate(30, 218)">
+    <rect width="200" height="62" rx="12" fill="#0F172A" stroke="#3B82F6" stroke-width="1.4" />
+    <text x="100" y="28" text-anchor="middle" fill="#E2E8F0" font-family="&#39;Consolas&#39;, monospace" font-size="14" font-weight="700">Packet.h</text>
+    <text x="100" y="48" text-anchor="middle" fill="#94A3B8" font-family="&#39;Segoe UI&#39;, Arial, sans-serif" font-size="11.5">RREQ • RREP • RERR • DATA</text>
+  </g>
+
+  
+  <g transform="translate(770, 218)">
+    <rect width="200" height="62" rx="12" fill="#0F172A" stroke="#3B82F6" stroke-width="1.4" />
+    <text x="100" y="28" text-anchor="middle" fill="#E2E8F0" font-family="&#39;Consolas&#39;, monospace" font-size="14" font-weight="700">RoutingTable</text>
+    <text x="100" y="48" text-anchor="middle" fill="#94A3B8" font-family="&#39;Segoe UI&#39;, Arial, sans-serif" font-size="11.5">Freshness &amp; Invalidation</text>
+  </g>
+
+  
+  <rect x="385" y="299" width="230" height="24" rx="12" fill="#0B1120" stroke="#1E293B" stroke-width="1" />
+  <text x="500" y="315" text-anchor="middle" fill="#94A3B8" font-family="&#39;Consolas&#39;, monospace" font-size="11" font-weight="700" letter-spacing="1">MODULAR PROTOCOL BUS</text>
+
+  
+  <g transform="translate(30, 344)">
+    <rect width="290" height="78" rx="14" fill="#06281E" stroke="#34D399" stroke-width="1.6" />
+    <text x="145" y="29" text-anchor="middle" fill="#6EE7B7" font-family="&#39;Consolas&#39;, monospace" font-size="13.5" font-weight="700">TEAM 2 • ROUTE DISCOVERY</text>
+    <text x="145" y="51" text-anchor="middle" fill="#D1FAE5" font-family="&#39;Consolas&#39;, monospace" font-size="11.5">RREQ_Init • RREQ_Receive</text>
+    <text x="145" y="67" text-anchor="middle" fill="#A7F3D0" font-family="&#39;Consolas&#39;, monospace" font-size="11.5">RREQ_Forward</text>
+  </g>
+
+  
+  <g transform="translate(355, 344)">
+    <rect width="290" height="78" rx="14" fill="#2A1806" stroke="#FBBF24" stroke-width="1.6" />
+    <text x="145" y="29" text-anchor="middle" fill="#FDE68A" font-family="&#39;Consolas&#39;, monospace" font-size="13.5" font-weight="700">TEAM 3 • REPLY &amp; DATA</text>
+    <text x="145" y="51" text-anchor="middle" fill="#FEF3C7" font-family="&#39;Consolas&#39;, monospace" font-size="11.5">RREP_Send • RREP_Receive</text>
+    <text x="145" y="67" text-anchor="middle" fill="#FDE68A" font-family="&#39;Consolas&#39;, monospace" font-size="11.5">Node_Data</text>
+  </g>
+
+  
+  <g transform="translate(680, 344)">
+    <rect width="290" height="78" rx="14" fill="#2E0B0E" stroke="#F87171" stroke-width="1.6" />
+    <text x="145" y="29" text-anchor="middle" fill="#FCA5A5" font-family="&#39;Consolas&#39;, monospace" font-size="13.5" font-weight="700">TEAM 4 • MAINTENANCE</text>
+    <text x="145" y="51" text-anchor="middle" fill="#FEE2E2" font-family="&#39;Consolas&#39;, monospace" font-size="11.5">Maintenance_Fail • RERR</text>
+    <text x="145" y="67" text-anchor="middle" fill="#FECACA" font-family="&#39;Consolas&#39;, monospace" font-size="11.5">Integration &amp; QA</text>
+  </g>
+</svg>
