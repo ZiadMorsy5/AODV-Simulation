@@ -186,7 +186,7 @@ g++ -std=c++17 RoutingTable.cpp Node.cpp Network.cpp YourModule.cpp test_yourmod
 <p>
   <b>🟩 Team 2 — Route Discovery (RREQ)</b><br/>
   <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Nourhan%20Reda-LG-10B981?style=flat-square&logo=github&logoColor=white" alt="Nourhan Reda"/></a>
-  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Khaled%20Abdelgalil-RREQ-0F172A?style=flat-square&logo=github&logoColor=34D399" alt="Khaled Abdelgalil"/></a>
+ <a href="https://github.com/khaled42x" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Khaled%20Abdelgalil-RREQ-0F172A?style=flat-square&logo=github&logoColor=34D399" alt="Khaled Abdelgalil"/></a>
   <a href="[https://github.com/khaled42x](https://github.com/khaled42x)" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Mariam%20Abdelaal-RREQ-0F172A?style=flat-square&logo=github&logoColor=34D399" alt="Mariam Abdelaal"/></a>
   <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Malak%20Ahmed-RREQ-0F172A?style=flat-square&logo=github&logoColor=34D399" alt="Malak Ahmed"/></a>
 </p>
