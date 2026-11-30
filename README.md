@@ -80,41 +80,9 @@ Built from scratch in **Pure C++** for **Programming for Cybersecurity**, this s
 
 ## 🔄 Protocol Lifecycle
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant A as Node A (Origin)
-    participant B as Node B
-    participant C as Node C
-    participant F as Node F (Dest)
-    participant DE as Backup Path (D → E)
-
-    rect rgb(15, 23, 42)
-        Note over A,F: Phase 1 — Route Discovery & Data Delivery
-        A->>B: RREQ (Broadcast)
-        B->>C: RREQ (Hop+1, Reverse Route ← A)
-        C->>F: RREQ (Hop+1, Reverse Route ← B)
-        F-->>C: RREP (Unicast, DestSeq++)
-        C-->>B: RREP (Forward Route → F)
-        B-->>A: RREP (Forward Route → F)
-        A->>F: DATA ("Hello F") via A → B → C → F
-    end
-
-    rect rgb(69, 10, 10)
-        Note over B,C: Phase 2 — Link Break & Route Maintenance
-        B--xC: ❌ Link B — C Disconnected
-        B-->>A: RERR (Unreachable: F, Invalidate Route)
-    end
-
-    rect rgb(6, 78, 59)
-        Note over A,DE: Phase 3 — Automatic Backup Recovery
-        A->>DE: New RREQ (Broadcast)
-        DE->>F: Forward RREQ → Return RREP
-        A->>F: DATA Resumed via A → D → E → F ✅
-    end
-```
-
-<img src="./assets/divider.svg" width="100%" alt="divider"/>
+<div align="center">
+  <img src="./assets/lifecycle-animated.svg" alt="Animated AODV Protocol Lifecycle" width="100%"/>
+</div>
 
 ## 🏗️ System Architecture
 
