@@ -128,7 +128,7 @@ g++ -std=c++17 RoutingTable.cpp Node.cpp Network.cpp YourModule.cpp test_yourmod
 
 | Team | Focus Area | Group Leader (LG) | Members |
 | :--- | :--- | :--- | :--- |
-| 🟦 **Team 1** | Core Architecture & Network Engine | **Nader Sabry** | Noureddine • Hagar Hassan • Menna |
+| 🟦 **Team 1** | Core Architecture & Network Engine | **Nader Sabry** | Nour Eddine • Hagar Hassan • Menna |
 | 🟩 **Team 2** | Route Discovery (`RREQ`) | **Nourhan Reda** | Khaled Abdelgalil • Mariam Abdelaal • Malak Ahmed |
 | 🟨 **Team 3** | Route Reply & Data (`RREP` / `DATA`) | **Mostafa Ali** | Amr Ali • Ziad Ahmed • Khaled Mohamed |
 | 🟥 **Team 4** | Route Maintenance, Integration & QA (`RERR`) | **Ziad Morsy** | Seif Ahmed • Ziad Tarek • Mamdouh Khaled |
