@@ -1,30 +1,30 @@
 <div id="top" align="center">
 
 <!-- Custom Animated Cyber Hero Banner -->
-<img src="./assets/hero-banner.svg" alt="AODV Simulation Animated Banner" width="100%"/>
+<a><img src="./assets/hero-banner.svg" alt="AODV Simulation Animated Banner" width="100%"/></a>
 
 <br/>
 
 <!-- Animated Typing Tagline -->
-<a href="https://github.com/ZiadMorsy5/AODV-Simulation">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=17&duration=3000&pause=900&color=38BDF8&center=true&vCenter=true&width=760&lines=Zero+External+Dependencies+%E2%80%A2+Pure+Standard+C%2B%2B;RREQ+%E2%86%92+RREP+%E2%86%92+DATA+%E2%86%92+RERR+Self-Healing+Routing+Engine;White+Wolf+Team+%E2%80%A2+Programming+for+Cybersecurity" alt="Typing SVG" />
-</a>
+<a><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=17&duration=3000&pause=900&color=38BDF8&center=true&vCenter=true&width=760&lines=Zero+External+Dependencies+%E2%80%A2+Pure+Standard+C%2B%2B;RREQ+%E2%86%92+RREP+%E2%86%92+DATA+%E2%86%92+RERR+Self-Healing+Routing+Engine;White+Wolf+Team+%E2%80%A2+Programming+for+Cybersecurity" alt="Typing SVG" /></a>
 
 <br/><br/>
 
-<!-- Primary Interactive Simulator CTA + Core Badges -->
+<!-- Primary Interactive Simulator CTA -->
 <a href="https://ziadmorsy5.github.io/AODV-Simulation/" target="_blank">
   <img src="https://img.shields.io/badge/%F0%9F%9A%80%20LAUNCH%20INTERACTIVE%20SIMULATOR-LIVE%20WEB%20DEMO-0EA5E9?style=for-the-badge&logo=vercel&logoColor=white" alt="Launch Live Interactive Simulator"/>
 </a>
 
 <br/><br/>
 
+<!-- Core Badges -->
 [![Language](https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](https://isocpp.org/)
 [![Protocol](https://img.shields.io/badge/AODV-RFC%203561-0EA5E9?style=for-the-badge&logo=cisco&logoColor=white)](https://datatracker.ietf.org/doc/html/rfc3561)
 [![Course](https://img.shields.io/badge/Programming%20for%20Cybersecurity-0F172A?style=for-the-badge&logo=hackthebox&logoColor=38BDF8)](https://github.com/ZiadMorsy5/AODV-Simulation)
 [![STL Only](https://img.shields.io/badge/Dependencies-STL%20Only-10B981?style=for-the-badge&logo=cmake&logoColor=white)](#-quick-start)
 [![Team](https://img.shields.io/badge/Team-White%20Wolf-F59E0B?style=for-the-badge&logo=github&logoColor=white)](#-project-team)
 [![License: MIT](https://img.shields.io/badge/License-MIT-A855F7?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](./LICENSE)
+
 <br/>
 
 <!-- Quick Navigation -->
@@ -41,29 +41,27 @@
 
 </div>
 
-<img src="./assets/divider.svg" width="100%" alt="divider"/>
+<a><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
 
 ## 🌐 Live Protocol Simulation
 
 Watch the **6-node diamond ad hoc topology** cycle through primary delivery (`A → B → C → F`), link failure detection (`B ✕ C` + `RERR`), and automatic backup rerouting (`A → D → E → F`) — or **[try breaking the link yourself in the Live Interactive Web Simulator ↗](https://ziadmorsy5.github.io/AODV-Simulation/)**:
 
 <div align="center">
-  <a href="https://ziadmorsy5.github.io/AODV-Simulation/" target="_blank" title="Click to open the Interactive Web Simulator">
-    <img src="./assets/topology-animated.svg" alt="Live Animated AODV Topology" width="100%"/>
-  </a>
+  <a><img src="./assets/topology-animated.svg" alt="Live Animated AODV Topology" width="100%"/></a>
 </div>
 
-<img src="./assets/divider.svg" width="100%" alt="divider"/>
+<a><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
 
 ## 🖥️ Console Execution Preview
 
 Live playback of compiling and executing the C++ simulation engine step-by-step:
 
 <div align="center">
-  <img src="./assets/terminal-animated.svg" alt="Animated AODV Console Terminal" width="100%"/>
+  <a><img src="./assets/terminal-animated.svg" alt="Animated AODV Console Terminal" width="100%"/></a>
 </div>
 
-<img src="./assets/divider.svg" width="100%" alt="divider"/>
+<a><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
 
 ## ⚡ Overview
 
@@ -73,24 +71,26 @@ Live playback of compiling and executing the C++ simulation engine step-by-step:
 Built from scratch in **Pure C++** for **Programming for Cybersecurity**, this simulator executes packet exchanges hop-by-hop via a deterministic FIFO queue — enabling full inspection of routing tables, control packets, and link-failure recovery.
 
 <div align="center">
-  <img src="./assets/features-animated.svg" alt="AODV Core Capabilities" width="100%"/>
+  <a><img src="./assets/features-animated.svg" alt="AODV Core Capabilities" width="100%"/></a>
 </div>
 
-<img src="./assets/divider.svg" width="100%" alt="divider"/>
+<a><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
 
 ## 🔄 Protocol Lifecycle
 
 <div align="center">
-  <img src="./assets/lifecycle-animated.svg" alt="Animated AODV Protocol Lifecycle" width="100%"/>
+  <a><img src="./assets/lifecycle-animated.svg" alt="Animated AODV Protocol Lifecycle" width="100%"/></a>
 </div>
+
+<a><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
 
 ## 🏗️ System Architecture
 
 <div align="center">
-  <img src="./assets/architecture-animated.svg" alt="AODV System Architecture" width="100%"/>
+  <a><img src="./assets/architecture-animated.svg" alt="AODV System Architecture" width="100%"/></a>
 </div>
 
-<img src="./assets/divider.svg" width="100%" alt="divider"/>
+<a><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
 
 ## 📂 Module Breakdown
 
@@ -121,7 +121,7 @@ A candidate route replaces an existing table entry if **any** of the following h
 
 </details>
 
-<img src="./assets/divider.svg" width="100%" alt="divider"/>
+<a><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
 
 ## 🚀 Quick Start
 
@@ -153,12 +153,12 @@ g++ -std=c++17 RoutingTable.cpp Node.cpp Network.cpp YourModule.cpp test_yourmod
 .\test.exe
 ```
 
-<img src="./assets/divider.svg" width="100%" alt="divider"/>
+<a><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
 
 ## 👥 Project Team
 
 <div align="center">
-  <img src="./assets/team-animated.svg" alt="AODV Project Team" width="100%"/>
+  <a><img src="./assets/team-animated.svg" alt="AODV Project Team" width="100%"/></a>
 </div>
 
 <br/>
@@ -200,9 +200,8 @@ g++ -std=c++17 RoutingTable.cpp Node.cpp Network.cpp YourModule.cpp test_yourmod
 [![Mamdouh Khaled](https://img.shields.io/badge/Mamdouh%20Khaled-CLI-0F172A?style=flat-square&logo=github&logoColor=F87171)](#)
 
 </div>
-</details>
 
-<img src="./assets/divider.svg" width="100%" alt="divider"/>
+<a><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
 
 ## 📚 Academic Deliverables
 
@@ -221,6 +220,6 @@ g++ -std=c++17 RoutingTable.cpp Node.cpp Network.cpp YourModule.cpp test_yourmod
 
 <br/><br/>
 
-<img src="./assets/footer-animated.svg" alt="AODV Footer" width="100%"/>
+<a><img src="./assets/footer-animated.svg" alt="AODV Footer" width="100%"/></a>
 
 </div>
