@@ -1,9 +1,9 @@
 <div align="center">
 
-# 📡 AODV Routing Protocol Simulation (C++17)
+# 📡 AODV Routing Protocol Simulation (C++)
 
 **Ad hoc On-Demand Distance Vector (AODV) Network Layer Simulator**  
-*Built from scratch in Pure C++17 with Step-by-Step Queue-Based Discrete Event Simulation*
+*Built from scratch in Pure C++ with Step-by-Step Queue-Based Discrete Event Simulation*
 
 [![Language](https://img.shields.io/badge/Language-C%2B%2B17-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](https://isocpp.org/)
 [![Protocol](https://img.shields.io/badge/Protocol-AODV%20RFC%203561-3B82F6?style=for-the-badge)](https://datatracker.ietf.org/doc/html/rfc3561)
@@ -17,7 +17,7 @@
 
 ## 📖 Overview
 
-This repository contains a modular, console-based C++ simulation of the **AODV (Ad hoc On-Demand Distance Vector)** routing protocol developed for **CST301 — Programming for Cybersecurity**.
+This repository contains a modular, console-based C++ simulation of the **AODV (Ad hoc On-Demand Distance Vector)** routing protocol developed for **Programming for Cybersecurity**.
 
 Unlike table-driven (proactive) protocols, AODV discovers routes **only on demand** using a `Request/Reply` cycle (`RREQ` / `RREP`), guarantees loop-free routing via **Destination Sequence Numbers**, and heals broken links dynamically using **Route Error (`RERR`)** propagation.
 
@@ -136,7 +136,7 @@ g++ -std=c++17 RoutingTable.cpp Node.cpp Network.cpp YourModule.cpp test_yourmod
 ---
 
 ## 📚 Academic Deliverables
-- **Modular C++17 Codebase:** Clean header/source separation covering all AODV control and data packets.
+- **Modular C++ Codebase:** Clean header/source separation covering all AODV control and data packets.
 - **Algorithms & Flowcharts:** Step-by-step protocol algorithms and Mermaid flowcharts for every module.
 - **Documentation & Test Verification:** Complete technical report supported by console execution logs and unit test outputs.
 - **Project Walkthrough Video:** End-to-end architectural explanation and live simulation demo.
