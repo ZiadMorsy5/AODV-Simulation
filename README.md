@@ -206,9 +206,26 @@ g++ -std=c++17 RoutingTable.cpp Node.cpp Network.cpp YourModule.cpp test_yourmod
 
 <br/>
 
+## 👥 Project Team
+
+<div align="center">
+  <img src="./assets/team-animated.svg" alt="AODV Project Team" width="100%"/>
+</div>
+
+<br/>
+
+<div align="center">
+  <a href="https://github.com/ZiadMorsy5" target="_blank">
+    <img src="https://img.shields.io/badge/Ziad%20Morsy-Lead%20%26%20Coordinator-0EA5E9?style=for-the-badge&logo=github&logoColor=white" alt="Ziad Morsy GitHub"/>
+  </a>
+</div>
+
+<br/>
+
 <div align="center">
 
-<!-- Replace USERNAME with each member's GitHub username (or remove the <a> tag if they don't have one) -->
+### 🔗 Team GitHub Profiles
+
 **🟦 Team 1 — Core & Network Engine**  
 [![Nader Sabry](https://img.shields.io/badge/Nader%20Sabry-LG-0EA5E9?style=flat-square&logo=github&logoColor=white)](#)
 [![Noureddine](https://img.shields.io/badge/Noureddine-Core-0F172A?style=flat-square&logo=github&logoColor=38BDF8)](#)
