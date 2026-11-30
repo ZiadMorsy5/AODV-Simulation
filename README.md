@@ -164,7 +164,7 @@ g++ -std=c++17 RoutingTable.cpp Node.cpp Network.cpp YourModule.cpp test_yourmod
 <br/>
 
 <div align="center">
-  <a href="https://github.com/ZiadMorsy5" target="_blank">
+  <a href="https://github.com/ZiadMorsy5" target="_blank" rel="noopener noreferrer">
     <img src="https://img.shields.io/badge/Ziad%20Morsy-Lead%20%26%20Coordinator-0EA5E9?style=for-the-badge&logo=github&logoColor=white" alt="Ziad Morsy GitHub"/>
   </a>
 </div>
@@ -175,29 +175,37 @@ g++ -std=c++17 RoutingTable.cpp Node.cpp Network.cpp YourModule.cpp test_yourmod
 
 ### 🔗 Team GitHub Profiles
 
-**🟦 Team 1 — Core & Network Engine**  
-[![Nader Sabry](https://img.shields.io/badge/Nader%20Sabry-LG-0EA5E9?style=flat-square&logo=github&logoColor=white)](#_)
-[![Noureddine](https://img.shields.io/badge/Noureddine-Core-0F172A?style=flat-square&logo=github&logoColor=38BDF8)](#_)
-[![Hagar Hassan](https://img.shields.io/badge/Hagar%20Hassan-Core-0F172A?style=flat-square&logo=github&logoColor=38BDF8)](#_)
-[![Menna](https://img.shields.io/badge/Menna-Core-0F172A?style=flat-square&logo=github&logoColor=38BDF8)](#_)
+<p>
+  <b>🟦 Team 1 — Core &amp; Network Engine</b><br/>
+  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Nader%20Sabry-LG-0EA5E9?style=flat-square&logo=github&logoColor=white" alt="Nader Sabry"/></a>
+  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Noureddine-Core-0F172A?style=flat-square&logo=github&logoColor=38BDF8" alt="Noureddine"/></a>
+  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Hagar%20Hassan-Core-0F172A?style=flat-square&logo=github&logoColor=38BDF8" alt="Hagar Hassan"/></a>
+  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Menna-Core-0F172A?style=flat-square&logo=github&logoColor=38BDF8" alt="Menna"/></a>
+</p>
 
-**🟩 Team 2 — Route Discovery (RREQ)**  
-[![Nourhan Reda](https://img.shields.io/badge/Nourhan%20Reda-LG-10B981?style=flat-square&logo=github&logoColor=white)](#_)
-[![Khaled Abdelgalil](https://img.shields.io/badge/Khaled%20Abdelgalil-RREQ-0F172A?style=flat-square&logo=github&logoColor=34D399)](#_)
-[![Mariam Abdelaal](https://img.shields.io/badge/Mariam%20Abdelaal-RREQ-0F172A?style=flat-square&logo=github&logoColor=34D399)](#_)
-[![Malak Ahmed](https://img.shields.io/badge/Malak%20Ahmed-RREQ-0F172A?style=flat-square&logo=github&logoColor=34D399)](#_)
+<p>
+  <b>🟩 Team 2 — Route Discovery (RREQ)</b><br/>
+  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Nourhan%20Reda-LG-10B981?style=flat-square&logo=github&logoColor=white" alt="Nourhan Reda"/></a>
+  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Khaled%20Abdelgalil-RREQ-0F172A?style=flat-square&logo=github&logoColor=34D399" alt="Khaled Abdelgalil"/></a>
+  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Mariam%20Abdelaal-RREQ-0F172A?style=flat-square&logo=github&logoColor=34D399" alt="Mariam Abdelaal"/></a>
+  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Malak%20Ahmed-RREQ-0F172A?style=flat-square&logo=github&logoColor=34D399" alt="Malak Ahmed"/></a>
+</p>
 
-**🟨 Team 3 — Reply & Data (RREP / DATA)**  
-[![Mostafa Ali](https://img.shields.io/badge/Mostafa%20Ali-LG-F59E0B?style=flat-square&logo=github&logoColor=white)](#_)
-[![Amr Ali](https://img.shields.io/badge/Amr%20Ali-RREP%2FDATA-0F172A?style=flat-square&logo=github&logoColor=FBBF24)](#_)
-[![Ziad Ahmed](https://img.shields.io/badge/Ziad%20Ahmed-RREP%2FDATA-0F172A?style=flat-square&logo=github&logoColor=FBBF24)](#_)
-[![Khaled Mohamed](https://img.shields.io/badge/Khaled%20Mohamed-RREP%2FDATA-0F172A?style=flat-square&logo=github&logoColor=FBBF24)](#_)
+<p>
+  <b>🟨 Team 3 — Reply &amp; Data (RREP / DATA)</b><br/>
+  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Mostafa%20Ali-LG-F59E0B?style=flat-square&logo=github&logoColor=white" alt="Mostafa Ali"/></a>
+  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Amr%20Ali-RREP%2FDATA-0F172A?style=flat-square&logo=github&logoColor=FBBF24" alt="Amr Ali"/></a>
+  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Ziad%20Ahmed-RREP%2FDATA-0F172A?style=flat-square&logo=github&logoColor=FBBF24" alt="Ziad Ahmed"/></a>
+  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Khaled%20Mohamed-RREP%2FDATA-0F172A?style=flat-square&logo=github&logoColor=FBBF24" alt="Khaled Mohamed"/></a>
+</p>
 
-**🟥 Team 4 — Maintenance & Integration**  
-[![Ziad Morsy](https://img.shields.io/badge/Ziad%20Morsy-LG%20%26%20Lead-EF4444?style=flat-square&logo=github&logoColor=white)](https://github.com/ZiadMorsy5)
-[![Seif Ahmed](https://img.shields.io/badge/Seif%20Ahmed-RERR-0F172A?style=flat-square&logo=github&logoColor=F87171)](#_)
-[![Ziad Tarek](https://img.shields.io/badge/Ziad%20Tarek-RERR-0F172A?style=flat-square&logo=github&logoColor=F87171)](#_)
-[![Mamdouh Khaled](https://img.shields.io/badge/Mamdouh%20Khaled-CLI-0F172A?style=flat-square&logo=github&logoColor=F87171)](#_)
+<p>
+  <b>🟥 Team 4 — Maintenance &amp; Integration</b><br/>
+  <a href="https://github.com/ZiadMorsy5" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Ziad%20Morsy-LG%20%26%20Lead-EF4444?style=flat-square&logo=github&logoColor=white" alt="Ziad Morsy"/></a>
+  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Seif%20Ahmed-RERR-0F172A?style=flat-square&logo=github&logoColor=F87171" alt="Seif Ahmed"/></a>
+  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Ziad%20Tarek-RERR-0F172A?style=flat-square&logo=github&logoColor=F87171" alt="Ziad Tarek"/></a>
+  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Mamdouh%20Khaled-CLI-0F172A?style=flat-square&logo=github&logoColor=F87171" alt="Mamdouh Khaled"/></a>
+</p>
 
 </div>
 
