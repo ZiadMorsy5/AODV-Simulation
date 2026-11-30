@@ -1,0 +1,307 @@
+<svg viewBox="0 0 1000 688" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="seqBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814" />
+      <stop offset="100%" stop-color="#0B1224" />
+    </linearGradient>
+
+    <filter id="seqGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
+    </marker>
+    <marker id="arrIndigo" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8" />
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24" />
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F87171" />
+    </marker>
+    <marker id="arrEmerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399" />
+    </marker>
+  </defs>
+
+  <style>
+    .hud-pulse { animation: blinkHud 1.6s ease-in-out infinite; }
+    .prog-bar { stroke-dasharray: 100; animation: progFill 15s linear infinite; }
+
+    /* Phase panel highlight transitions */
+    .p1-box { animation: p1Glow 15s ease-in-out infinite; }
+    .p2-box { animation: p2Glow 15s ease-in-out infinite; }
+    .p3-box { animation: p3Glow 15s ease-in-out infinite; }
+
+    /* Phase status pills in top HUD */
+    .hud-p1 { animation: hudP1 15s linear infinite; }
+    .hud-p2 { animation: hudP2 15s linear infinite; }
+    .hud-p3 { animation: hudP3 15s linear infinite; }
+
+    /* Staggered step animations (15s loop) */
+    .s1  { animation: fadeS1  15s ease-out infinite; }
+    .s2  { animation: fadeS2  15s ease-out infinite; }
+    .s3  { animation: fadeS3  15s ease-out infinite; }
+    .s4  { animation: fadeS4  15s ease-out infinite; }
+    .s5  { animation: fadeS5  15s ease-out infinite; }
+    .s6  { animation: fadeS6  15s ease-out infinite; }
+    .s7  { animation: fadeS7  15s ease-out infinite; }
+    .s8  { animation: fadeS8  15s ease-out infinite; }
+    .s9  { animation: fadeS9  15s ease-out infinite; }
+    .s10 { animation: fadeS10 15s ease-out infinite; }
+    .s11 { animation: fadeS11 15s ease-out infinite; }
+    .s12 { animation: fadeS12 15s ease-out infinite; }
+
+    /* Smooth arrow drawing transitions using pathLength=100 */
+    .d1  { stroke-dasharray: 100; animation: draw1  15s ease-out infinite; }
+    .d2  { stroke-dasharray: 100; animation: draw2  15s ease-out infinite; }
+    .d3  { stroke-dasharray: 100; animation: draw3  15s ease-out infinite; }
+    .d4  { stroke-dasharray: 100; animation: draw4  15s ease-out infinite; }
+    .d5  { stroke-dasharray: 100; animation: draw5  15s ease-out infinite; }
+    .d6  { stroke-dasharray: 100; animation: draw6  15s ease-out infinite; }
+    .d7  { stroke-dasharray: 100; animation: draw7  15s ease-out infinite; }
+    .d9  { stroke-dasharray: 100; animation: draw9  15s ease-out infinite; }
+    .d10 { stroke-dasharray: 100; animation: draw10 15s ease-out infinite; }
+    .d11 { stroke-dasharray: 100; animation: draw11 15s ease-out infinite; }
+    .d12 { stroke-dasharray: 100; animation: draw12 15s ease-out infinite; }
+
+    @keyframes blinkHud { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+    @keyframes progFill {
+      0%   { stroke-dashoffset: 100; stroke: #38BDF8; }
+      46%  { stroke-dashoffset: 52;  stroke: #38BDF8; }
+      48%  { stroke-dashoffset: 50;  stroke: #EF4444; }
+      64%  { stroke-dashoffset: 34;  stroke: #EF4444; }
+      66%  { stroke-dashoffset: 32;  stroke: #34D399; }
+      92%  { stroke-dashoffset: 0;   stroke: #34D399; opacity: 1; }
+      97%  { stroke-dashoffset: 0;   stroke: #34D399; opacity: 0; }
+      100% { stroke-dashoffset: 100; stroke: #38BDF8; opacity: 0; }
+    }
+
+    @keyframes hudP1 { 0%, 45% { opacity: 1; } 47%, 97% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes hudP2 { 0%, 46% { opacity: 0; } 48%, 63% { opacity: 1; } 65%, 100% { opacity: 0; } }
+    @keyframes hudP3 { 0%, 64% { opacity: 0; } 66%, 96% { opacity: 1; } 99%, 100% { opacity: 0; } }
+
+    @keyframes p1Glow { 0%, 46% { stroke-opacity: 0.9; } 50%, 96% { stroke-opacity: 0.25; } 100% { stroke-opacity: 0.9; } }
+    @keyframes p2Glow { 0%, 46% { stroke-opacity: 0.2; } 48%, 64% { stroke-opacity: 0.95; } 68%, 100% { stroke-opacity: 0.25; } }
+    @keyframes p3Glow { 0%, 64% { stroke-opacity: 0.2; } 66%, 95% { stroke-opacity: 0.95; } 99%, 100% { stroke-opacity: 0.2; } }
+
+    @keyframes fadeS1  { 0%, 1%  { opacity: 0; } 4%,  94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes fadeS2  { 0%, 7%  { opacity: 0; } 10%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes fadeS3  { 0%, 13% { opacity: 0; } 16%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes fadeS4  { 0%, 19% { opacity: 0; } 22%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes fadeS5  { 0%, 25% { opacity: 0; } 28%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes fadeS6  { 0%, 31% { opacity: 0; } 34%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes fadeS7  { 0%, 37% { opacity: 0; } 41%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes fadeS8  { 0%, 47% { opacity: 0; } 51%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes fadeS9  { 0%, 55% { opacity: 0; } 59%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes fadeS10 { 0%, 65% { opacity: 0; } 69%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes fadeS11 { 0%, 73% { opacity: 0; } 77%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes fadeS12 { 0%, 81% { opacity: 0; } 85%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+
+    @keyframes draw1  { 0%, 1%  { stroke-dashoffset: 100; } 6%,  100% { stroke-dashoffset: 0; } }
+    @keyframes draw2  { 0%, 7%  { stroke-dashoffset: 100; } 12%, 100% { stroke-dashoffset: 0; } }
+    @keyframes draw3  { 0%, 13% { stroke-dashoffset: 100; } 18%, 100% { stroke-dashoffset: 0; } }
+    @keyframes draw4  { 0%, 19% { stroke-dashoffset: 100; } 24%, 100% { stroke-dashoffset: 0; } }
+    @keyframes draw5  { 0%, 25% { stroke-dashoffset: 100; } 30%, 100% { stroke-dashoffset: 0; } }
+    @keyframes draw6  { 0%, 31% { stroke-dashoffset: 100; } 36%, 100% { stroke-dashoffset: 0; } }
+    @keyframes draw7  { 0%, 37% { stroke-dashoffset: 100; } 44%, 100% { stroke-dashoffset: 0; } }
+    @keyframes draw9  { 0%, 55% { stroke-dashoffset: 100; } 61%, 100% { stroke-dashoffset: 0; } }
+    @keyframes draw10 { 0%, 65% { stroke-dashoffset: 100; } 72%, 100% { stroke-dashoffset: 0; } }
+    @keyframes draw11 { 0%, 73% { stroke-dashoffset: 100; } 79%, 100% { stroke-dashoffset: 0; } }
+    @keyframes draw12 { 0%, 81% { stroke-dashoffset: 100; } 88%, 100% { stroke-dashoffset: 0; } }
+  </style>
+
+  
+  <rect width="1000" height="688" rx="18" fill="url(#seqBg)" stroke="#1E293B" stroke-width="1.5" />
+
+  
+  <rect width="1000" height="48" rx="18" fill="#0B1120" />
+  <line x1="0" y1="48" x2="1000" y2="48" stroke="#1E293B" stroke-width="1.5" />
+  <line class="prog-bar" pathLength="100" x1="0" y1="48" x2="1000" y2="48" stroke="#38BDF8" stroke-width="2.5" filter="url(#seqGlow)" />
+
+  <circle class="hud-pulse" cx="26" cy="24" r="4.5" fill="#38BDF8" filter="url(#seqGlow)" />
+  <text x="42" y="29" fill="#E2E8F0" font-family="&#39;Consolas&#39;, monospace" font-size="13" font-weight="700" letter-spacing="1.2">
+    AODV PROTOCOL LIFECYCLE // SEQUENCE TRACE
+  </text>
+
+  
+  <g class="hud-p1" transform="translate(650, 11)">
+    <rect width="326" height="26" rx="13" fill="#082F49" stroke="#0EA5E9" stroke-width="1" />
+    <text x="163" y="17" text-anchor="middle" fill="#7DD3FC" font-family="&#39;Consolas&#39;, monospace" font-size="11.5" font-weight="700">ACTIVE: PHASE 1 — DISCOVERY &amp; DATA</text>
+  </g>
+  <g class="hud-p2" transform="translate(650, 11)">
+    <rect width="326" height="26" rx="13" fill="#450A0A" stroke="#EF4444" stroke-width="1" />
+    <text x="163" y="17" text-anchor="middle" fill="#FCA5A5" font-family="&#39;Consolas&#39;, monospace" font-size="11.5" font-weight="700">ACTIVE: PHASE 2 — LINK BREAK &amp; RERR</text>
+  </g>
+  <g class="hud-p3" transform="translate(650, 11)">
+    <rect width="326" height="26" rx="13" fill="#064E3B" stroke="#10B981" stroke-width="1" />
+    <text x="163" y="17" text-anchor="middle" fill="#6EE7B7" font-family="&#39;Consolas&#39;, monospace" font-size="11.5" font-weight="700">ACTIVE: PHASE 3 — BACKUP RECOVERY</text>
+  </g>
+
+  
+  <g stroke="#1E293B" stroke-width="1.6" stroke-dasharray="5 5">
+    <line x1="110" y1="100" x2="110" y2="628" />
+    <line x1="305" y1="100" x2="305" y2="628" />
+    <line x1="500" y1="100" x2="500" y2="628" />
+    <line x1="695" y1="100" x2="695" y2="628" />
+    <line x1="890" y1="100" x2="890" y2="628" />
+  </g>
+
+  
+  <g font-family="&#39;Segoe UI&#39;, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+    <rect x="38" y="62" width="144" height="38" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.6" />
+    <text x="110" y="86" fill="#E0F2FE">Node A (Origin)</text>
+
+    <rect x="240" y="62" width="130" height="38" rx="10" fill="#0F172A" stroke="#475569" stroke-width="1.4" />
+    <text x="305" y="86" fill="#E2E8F0">Node B</text>
+
+    <rect x="435" y="62" width="130" height="38" rx="10" fill="#0F172A" stroke="#475569" stroke-width="1.4" />
+    <text x="500" y="86" fill="#E2E8F0">Node C</text>
+
+    <rect x="625" y="62" width="140" height="38" rx="10" fill="#0F172A" stroke="#818CF8" stroke-width="1.6" />
+    <text x="695" y="86" fill="#E0E7FF">Node F (Dest)</text>
+
+    <rect x="810" y="62" width="160" height="38" rx="10" fill="#0F172A" stroke="#34D399" stroke-width="1.6" />
+    <text x="890" y="86" fill="#D1FAE5">Backup (D → E)</text>
+  </g>
+
+  
+  <rect class="p1-box" x="30" y="114" width="940" height="254" rx="14" fill="#081B2E" fill-opacity="0.55" stroke="#0EA5E9" stroke-width="1.4" />
+  <rect x="44" y="122" width="320" height="22" rx="6" fill="#082F49" />
+  <text x="54" y="137" fill="#7DD3FC" font-family="&#39;Consolas&#39;, monospace" font-size="11" font-weight="700" letter-spacing="0.8">PHASE 1 — ROUTE DISCOVERY &amp; DATA DELIVERY</text>
+
+  <rect class="p2-box" x="30" y="380" width="940" height="98" rx="14" fill="#2A0A0E" fill-opacity="0.55" stroke="#EF4444" stroke-width="1.4" />
+  <rect x="44" y="388" width="315" height="22" rx="6" fill="#450A0A" />
+  <text x="54" y="403" fill="#FCA5A5" font-family="&#39;Consolas&#39;, monospace" font-size="11" font-weight="700" letter-spacing="0.8">PHASE 2 — LINK BREAK &amp; ROUTE MAINTENANCE</text>
+
+  <rect class="p3-box" x="30" y="490" width="940" height="124" rx="14" fill="#05241A" fill-opacity="0.55" stroke="#10B981" stroke-width="1.4" />
+  <rect x="44" y="498" width="295" height="22" rx="6" fill="#064E3B" />
+  <text x="54" y="513" fill="#6EE7B7" font-family="&#39;Consolas&#39;, monospace" font-size="11" font-weight="700" letter-spacing="0.8">PHASE 3 — AUTOMATIC BACKUP RECOVERY</text>
+
+  
+  
+  <g class="s1">
+    <text x="207" y="159" text-anchor="middle" fill="#BAE6FD" font-family="&#39;Consolas&#39;, monospace" font-size="11.5">RREQ (Broadcast)</text>
+    <line class="d1" pathLength="100" x1="122" y1="166" x2="296" y2="166" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arrCyan)" />
+    <circle cx="110" cy="166" r="10" fill="#082F49" stroke="#38BDF8" stroke-width="1.6" />
+    <text x="110" y="170" text-anchor="middle" fill="#E0F2FE" font-family="&#39;Consolas&#39;, monospace" font-size="10.5" font-weight="700">1</text>
+  </g>
+
+  
+  <g class="s2">
+    <text x="402" y="189" text-anchor="middle" fill="#BAE6FD" font-family="&#39;Consolas&#39;, monospace" font-size="11.5">RREQ (Hop+1, Rev ← A)</text>
+    <line class="d2" pathLength="100" x1="317" y1="196" x2="491" y2="196" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arrCyan)" />
+    <circle cx="305" cy="196" r="10" fill="#082F49" stroke="#38BDF8" stroke-width="1.6" />
+    <text x="305" y="200" text-anchor="middle" fill="#E0F2FE" font-family="&#39;Consolas&#39;, monospace" font-size="10.5" font-weight="700">2</text>
+  </g>
+
+  
+  <g class="s3">
+    <text x="597" y="219" text-anchor="middle" fill="#BAE6FD" font-family="&#39;Consolas&#39;, monospace" font-size="11.5">RREQ (Hop+1, Rev ← B)</text>
+    <line class="d3" pathLength="100" x1="512" y1="226" x2="686" y2="226" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arrCyan)" />
+    <circle cx="500" cy="226" r="10" fill="#082F49" stroke="#38BDF8" stroke-width="1.6" />
+    <text x="500" y="230" text-anchor="middle" fill="#E0F2FE" font-family="&#39;Consolas&#39;, monospace" font-size="10.5" font-weight="700">3</text>
+  </g>
+
+  
+  <g class="s4">
+    <text x="597" y="249" text-anchor="middle" fill="#C7D2FE" font-family="&#39;Consolas&#39;, monospace" font-size="11.5">RREP (Unicast, Seq++)</text>
+    <line class="d4" pathLength="100" x1="683" y1="256" x2="509" y2="256" stroke="#818CF8" stroke-width="2.2" marker-end="url(#arrIndigo)" />
+    <circle cx="695" cy="256" r="10" fill="#1E1B4B" stroke="#818CF8" stroke-width="1.6" />
+    <text x="695" y="260" text-anchor="middle" fill="#E0E7FF" font-family="&#39;Consolas&#39;, monospace" font-size="10.5" font-weight="700">4</text>
+  </g>
+
+  
+  <g class="s5">
+    <text x="402" y="279" text-anchor="middle" fill="#C7D2FE" font-family="&#39;Consolas&#39;, monospace" font-size="11.5">RREP (Fwd Route → F)</text>
+    <line class="d5" pathLength="100" x1="488" y1="286" x2="314" y2="286" stroke="#818CF8" stroke-width="2.2" marker-end="url(#arrIndigo)" />
+    <circle cx="500" cy="286" r="10" fill="#1E1B4B" stroke="#818CF8" stroke-width="1.6" />
+    <text x="500" y="290" text-anchor="middle" fill="#E0E7FF" font-family="&#39;Consolas&#39;, monospace" font-size="10.5" font-weight="700">5</text>
+  </g>
+
+  
+  <g class="s6">
+    <text x="207" y="309" text-anchor="middle" fill="#C7D2FE" font-family="&#39;Consolas&#39;, monospace" font-size="11.5">RREP (Fwd Route → F)</text>
+    <line class="d6" pathLength="100" x1="293" y1="316" x2="119" y2="316" stroke="#818CF8" stroke-width="2.2" marker-end="url(#arrIndigo)" />
+    <circle cx="305" cy="316" r="10" fill="#1E1B4B" stroke="#818CF8" stroke-width="1.6" />
+    <text x="305" y="320" text-anchor="middle" fill="#E0E7FF" font-family="&#39;Consolas&#39;, monospace" font-size="10.5" font-weight="700">6</text>
+  </g>
+
+  
+  <g class="s7">
+    <text x="402" y="341" text-anchor="middle" fill="#FDE68A" font-family="&#39;Consolas&#39;, monospace" font-size="12" font-weight="700">DATA ("Hello F") via A → B → C → F</text>
+    <line class="d7" pathLength="100" x1="122" y1="348" x2="686" y2="348" stroke="#FBBF24" stroke-width="2.6" marker-end="url(#arrAmber)" filter="url(#seqGlow)" />
+    <circle cx="110" cy="348" r="10" fill="#451A03" stroke="#FBBF24" stroke-width="1.6" />
+    <text x="110" y="352" text-anchor="middle" fill="#FEF3C7" font-family="&#39;Consolas&#39;, monospace" font-size="10.5" font-weight="700">7</text>
+  </g>
+
+  
+  
+  <g class="s8">
+    <text x="402" y="423" text-anchor="middle" fill="#FCA5A5" font-family="&#39;Consolas&#39;, monospace" font-size="11.5" font-weight="700">✕ Link B — C Disconnected</text>
+    <line x1="317" y1="430" x2="490" y2="430" stroke="#EF4444" stroke-width="2.2" stroke-dasharray="6 6" />
+    <circle cx="496" cy="430" r="8" fill="#450A0A" stroke="#EF4444" stroke-width="1.5" />
+    <text x="496" y="434" text-anchor="middle" fill="#FECACA" font-family="&#39;Segoe UI&#39;, Arial, sans-serif" font-size="10" font-weight="800">✕</text>
+    <circle cx="305" cy="430" r="10" fill="#450A0A" stroke="#EF4444" stroke-width="1.6" />
+    <text x="305" y="434" text-anchor="middle" fill="#FEE2E2" font-family="&#39;Consolas&#39;, monospace" font-size="10.5" font-weight="700">8</text>
+  </g>
+
+  
+  <g class="s9">
+    <text x="207" y="455" text-anchor="middle" fill="#FECACA" font-family="&#39;Consolas&#39;, monospace" font-size="11.5">RERR (Unreachable: F)</text>
+    <line class="d9" pathLength="100" x1="293" y1="462" x2="119" y2="462" stroke="#F87171" stroke-width="2.4" marker-end="url(#arrRed)" filter="url(#seqGlow)" />
+    <circle cx="305" cy="462" r="10" fill="#450A0A" stroke="#F87171" stroke-width="1.6" />
+    <text x="305" y="466" text-anchor="middle" fill="#FEE2E2" font-family="&#39;Consolas&#39;, monospace" font-size="10.5" font-weight="700">9</text>
+  </g>
+
+  
+  
+  <g class="s10">
+    <text x="500" y="533" text-anchor="middle" fill="#A7F3D0" font-family="&#39;Consolas&#39;, monospace" font-size="11.5">New RREQ (Broadcast via Backup Path D → E)</text>
+    <line class="d10" pathLength="100" x1="122" y1="540" x2="881" y2="540" stroke="#34D399" stroke-width="2.2" marker-end="url(#arrEmerald)" />
+    <circle cx="110" cy="540" r="10" fill="#064E3B" stroke="#34D399" stroke-width="1.6" />
+    <text x="110" y="544" text-anchor="middle" fill="#D1FAE5" font-family="&#39;Consolas&#39;, monospace" font-size="9.5" font-weight="700">10</text>
+  </g>
+
+  
+  <g class="s11">
+    <text x="792" y="563" text-anchor="middle" fill="#A7F3D0" font-family="&#39;Consolas&#39;, monospace" font-size="11.5">Forward RREQ → RREP</text>
+    <line class="d11" pathLength="100" x1="878" y1="570" x2="704" y2="570" stroke="#34D399" stroke-width="2.2" marker-end="url(#arrEmerald)" />
+    <circle cx="890" cy="570" r="10" fill="#064E3B" stroke="#34D399" stroke-width="1.6" />
+    <text x="890" y="574" text-anchor="middle" fill="#D1FAE5" font-family="&#39;Consolas&#39;, monospace" font-size="9.5" font-weight="700">11</text>
+  </g>
+
+  
+  <g class="s12">
+    <text x="402" y="593" text-anchor="middle" fill="#6EE7B7" font-family="&#39;Consolas&#39;, monospace" font-size="12" font-weight="700">DATA Resumed via A → D → E → F ✓</text>
+    <line class="d12" pathLength="100" x1="122" y1="600" x2="686" y2="600" stroke="#10B981" stroke-width="2.8" marker-end="url(#arrEmerald)" filter="url(#seqGlow)" />
+    <circle cx="110" cy="600" r="10" fill="#064E3B" stroke="#10B981" stroke-width="1.6" />
+    <text x="110" y="604" text-anchor="middle" fill="#ECFDF5" font-family="&#39;Consolas&#39;, monospace" font-size="9.5" font-weight="700">12</text>
+  </g>
+
+  
+  <g font-family="&#39;Segoe UI&#39;, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+    <rect x="38" y="628" width="144" height="38" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.6" />
+    <text x="110" y="652" fill="#E0F2FE">Node A (Origin)</text>
+
+    <rect x="240" y="628" width="130" height="38" rx="10" fill="#0F172A" stroke="#475569" stroke-width="1.4" />
+    <text x="305" y="652" fill="#E2E8F0">Node B</text>
+
+    <rect x="435" y="628" width="130" height="38" rx="10" fill="#0F172A" stroke="#475569" stroke-width="1.4" />
+    <text x="500" y="652" fill="#E2E8F0">Node C</text>
+
+    <rect x="625" y="628" width="140" height="38" rx="10" fill="#0F172A" stroke="#818CF8" stroke-width="1.6" />
+    <text x="695" y="652" fill="#E0E7FF">Node F (Dest)</text>
+
+    <rect x="810" y="628" width="160" height="38" rx="10" fill="#0F172A" stroke="#34D399" stroke-width="1.6" />
+    <text x="890" y="652" fill="#D1FAE5">Backup (D → E)</text>
+  </g>
+</svg>
