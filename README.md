@@ -201,25 +201,6 @@ g++ -std=c++17 RoutingTable.cpp Node.cpp Network.cpp YourModule.cpp test_yourmod
   </a>
 </div>
 
-<details>
-<summary><b>🔗 Team GitHub Profiles Directory (Click to Expand)</b></summary>
-
-<br/>
-
-## 👥 Project Team
-
-<div align="center">
-  <img src="./assets/team-animated.svg" alt="AODV Project Team" width="100%"/>
-</div>
-
-<br/>
-
-<div align="center">
-  <a href="https://github.com/ZiadMorsy5" target="_blank">
-    <img src="https://img.shields.io/badge/Ziad%20Morsy-Lead%20%26%20Coordinator-0EA5E9?style=for-the-badge&logo=github&logoColor=white" alt="Ziad Morsy GitHub"/>
-  </a>
-</div>
-
 <br/>
 
 <div align="center">
@@ -251,7 +232,6 @@ g++ -std=c++17 RoutingTable.cpp Node.cpp Network.cpp YourModule.cpp test_yourmod
 [![Mamdouh Khaled](https://img.shields.io/badge/Mamdouh%20Khaled-CLI-0F172A?style=flat-square&logo=github&logoColor=F87171)](#)
 
 </div>
-
 </details>
 
 <img src="./assets/divider.svg" width="100%" alt="divider"/>
