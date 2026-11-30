@@ -1,12 +1,12 @@
 <div id="top" align="center">
 
 <!-- Custom Animated Cyber Hero Banner -->
-<a><img src="./assets/hero-banner.svg" alt="AODV Simulation Animated Banner" width="100%"/></a>
+<a href="#_"><img src="./assets/hero-banner.svg" alt="AODV Simulation Animated Banner" width="100%"/></a>
 
 <br/>
 
 <!-- Animated Typing Tagline -->
-<a><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=17&duration=3000&pause=900&color=38BDF8&center=true&vCenter=true&width=760&lines=Zero+External+Dependencies+%E2%80%A2+Pure+Standard+C%2B%2B;RREQ+%E2%86%92+RREP+%E2%86%92+DATA+%E2%86%92+RERR+Self-Healing+Routing+Engine;White+Wolf+Team+%E2%80%A2+Programming+for+Cybersecurity" alt="Typing SVG" /></a>
+<a href="#_"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=17&duration=3000&pause=900&color=38BDF8&center=true&vCenter=true&width=760&lines=Zero+External+Dependencies+%E2%80%A2+Pure+Standard+C%2B%2B;RREQ+%E2%86%92+RREP+%E2%86%92+DATA+%E2%86%92+RERR+Self-Healing+Routing+Engine;White+Wolf+Team+%E2%80%A2+Programming+for+Cybersecurity" alt="Typing SVG" /></a>
 
 <br/><br/>
 
@@ -41,27 +41,27 @@
 
 </div>
 
-<a><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
+<a href="#_"><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
 
 ## 🌐 Live Protocol Simulation
 
 Watch the **6-node diamond ad hoc topology** cycle through primary delivery (`A → B → C → F`), link failure detection (`B ✕ C` + `RERR`), and automatic backup rerouting (`A → D → E → F`) — or **[try breaking the link yourself in the Live Interactive Web Simulator ↗](https://ziadmorsy5.github.io/AODV-Simulation/)**:
 
 <div align="center">
-  <a><img src="./assets/topology-animated.svg" alt="Live Animated AODV Topology" width="100%"/></a>
+  <a href="#_"><img src="./assets/topology-animated.svg" alt="Live Animated AODV Topology" width="100%"/></a>
 </div>
 
-<a><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
+<a href="#_"><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
 
 ## 🖥️ Console Execution Preview
 
 Live playback of compiling and executing the C++ simulation engine step-by-step:
 
 <div align="center">
-  <a><img src="./assets/terminal-animated.svg" alt="Animated AODV Console Terminal" width="100%"/></a>
+  <a href="#_"><img src="./assets/terminal-animated.svg" alt="Animated AODV Console Terminal" width="100%"/></a>
 </div>
 
-<a><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
+<a href="#_"><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
 
 ## ⚡ Overview
 
@@ -71,26 +71,26 @@ Live playback of compiling and executing the C++ simulation engine step-by-step:
 Built from scratch in **Pure C++** for **Programming for Cybersecurity**, this simulator executes packet exchanges hop-by-hop via a deterministic FIFO queue — enabling full inspection of routing tables, control packets, and link-failure recovery.
 
 <div align="center">
-  <a><img src="./assets/features-animated.svg" alt="AODV Core Capabilities" width="100%"/></a>
+  <a href="#_"><img src="./assets/features-animated.svg" alt="AODV Core Capabilities" width="100%"/></a>
 </div>
 
-<a><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
+<a href="#_"><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
 
 ## 🔄 Protocol Lifecycle
 
 <div align="center">
-  <a><img src="./assets/lifecycle-animated.svg" alt="Animated AODV Protocol Lifecycle" width="100%"/></a>
+  <a href="#_"><img src="./assets/lifecycle-animated.svg" alt="Animated AODV Protocol Lifecycle" width="100%"/></a>
 </div>
 
-<a><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
+<a href="#_"><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
 
 ## 🏗️ System Architecture
 
 <div align="center">
-  <a><img src="./assets/architecture-animated.svg" alt="AODV System Architecture" width="100%"/></a>
+  <a href="#_"><img src="./assets/architecture-animated.svg" alt="AODV System Architecture" width="100%"/></a>
 </div>
 
-<a><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
+<a href="#_"><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
 
 ## 📂 Module Breakdown
 
@@ -121,7 +121,7 @@ A candidate route replaces an existing table entry if **any** of the following h
 
 </details>
 
-<a><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
+<a href="#_"><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
 
 ## 🚀 Quick Start
 
@@ -153,12 +153,12 @@ g++ -std=c++17 RoutingTable.cpp Node.cpp Network.cpp YourModule.cpp test_yourmod
 .\test.exe
 ```
 
-<a><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
+<a href="#_"><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
 
 ## 👥 Project Team
 
 <div align="center">
-  <a><img src="./assets/team-animated.svg" alt="AODV Project Team" width="100%"/></a>
+  <a href="#_"><img src="./assets/team-animated.svg" alt="AODV Project Team" width="100%"/></a>
 </div>
 
 <br/>
@@ -176,32 +176,32 @@ g++ -std=c++17 RoutingTable.cpp Node.cpp Network.cpp YourModule.cpp test_yourmod
 ### 🔗 Team GitHub Profiles
 
 **🟦 Team 1 — Core & Network Engine**  
-[![Nader Sabry](https://img.shields.io/badge/Nader%20Sabry-LG-0EA5E9?style=flat-square&logo=github&logoColor=white)](#)
-[![Noureddine](https://img.shields.io/badge/Noureddine-Core-0F172A?style=flat-square&logo=github&logoColor=38BDF8)](#)
-[![Hagar Hassan](https://img.shields.io/badge/Hagar%20Hassan-Core-0F172A?style=flat-square&logo=github&logoColor=38BDF8)](#)
-[![Menna](https://img.shields.io/badge/Menna-Core-0F172A?style=flat-square&logo=github&logoColor=38BDF8)](#)
+[![Nader Sabry](https://img.shields.io/badge/Nader%20Sabry-LG-0EA5E9?style=flat-square&logo=github&logoColor=white)](#_)
+[![Noureddine](https://img.shields.io/badge/Noureddine-Core-0F172A?style=flat-square&logo=github&logoColor=38BDF8)](#_)
+[![Hagar Hassan](https://img.shields.io/badge/Hagar%20Hassan-Core-0F172A?style=flat-square&logo=github&logoColor=38BDF8)](#_)
+[![Menna](https://img.shields.io/badge/Menna-Core-0F172A?style=flat-square&logo=github&logoColor=38BDF8)](#_)
 
 **🟩 Team 2 — Route Discovery (RREQ)**  
-[![Nourhan Reda](https://img.shields.io/badge/Nourhan%20Reda-LG-10B981?style=flat-square&logo=github&logoColor=white)](#)
-[![Khaled Abdelgalil](https://img.shields.io/badge/Khaled%20Abdelgalil-RREQ-0F172A?style=flat-square&logo=github&logoColor=34D399)](#)
-[![Mariam Abdelaal](https://img.shields.io/badge/Mariam%20Abdelaal-RREQ-0F172A?style=flat-square&logo=github&logoColor=34D399)](#)
-[![Malak Ahmed](https://img.shields.io/badge/Malak%20Ahmed-RREQ-0F172A?style=flat-square&logo=github&logoColor=34D399)](#)
+[![Nourhan Reda](https://img.shields.io/badge/Nourhan%20Reda-LG-10B981?style=flat-square&logo=github&logoColor=white)](#_)
+[![Khaled Abdelgalil](https://img.shields.io/badge/Khaled%20Abdelgalil-RREQ-0F172A?style=flat-square&logo=github&logoColor=34D399)](#_)
+[![Mariam Abdelaal](https://img.shields.io/badge/Mariam%20Abdelaal-RREQ-0F172A?style=flat-square&logo=github&logoColor=34D399)](#_)
+[![Malak Ahmed](https://img.shields.io/badge/Malak%20Ahmed-RREQ-0F172A?style=flat-square&logo=github&logoColor=34D399)](#_)
 
 **🟨 Team 3 — Reply & Data (RREP / DATA)**  
-[![Mostafa Ali](https://img.shields.io/badge/Mostafa%20Ali-LG-F59E0B?style=flat-square&logo=github&logoColor=white)](#)
-[![Amr Ali](https://img.shields.io/badge/Amr%20Ali-RREP%2FDATA-0F172A?style=flat-square&logo=github&logoColor=FBBF24)](#)
-[![Ziad Ahmed](https://img.shields.io/badge/Ziad%20Ahmed-RREP%2FDATA-0F172A?style=flat-square&logo=github&logoColor=FBBF24)](#)
-[![Khaled Mohamed](https://img.shields.io/badge/Khaled%20Mohamed-RREP%2FDATA-0F172A?style=flat-square&logo=github&logoColor=FBBF24)](#)
+[![Mostafa Ali](https://img.shields.io/badge/Mostafa%20Ali-LG-F59E0B?style=flat-square&logo=github&logoColor=white)](#_)
+[![Amr Ali](https://img.shields.io/badge/Amr%20Ali-RREP%2FDATA-0F172A?style=flat-square&logo=github&logoColor=FBBF24)](#_)
+[![Ziad Ahmed](https://img.shields.io/badge/Ziad%20Ahmed-RREP%2FDATA-0F172A?style=flat-square&logo=github&logoColor=FBBF24)](#_)
+[![Khaled Mohamed](https://img.shields.io/badge/Khaled%20Mohamed-RREP%2FDATA-0F172A?style=flat-square&logo=github&logoColor=FBBF24)](#_)
 
 **🟥 Team 4 — Maintenance & Integration**  
 [![Ziad Morsy](https://img.shields.io/badge/Ziad%20Morsy-LG%20%26%20Lead-EF4444?style=flat-square&logo=github&logoColor=white)](https://github.com/ZiadMorsy5)
-[![Seif Ahmed](https://img.shields.io/badge/Seif%20Ahmed-RERR-0F172A?style=flat-square&logo=github&logoColor=F87171)](#)
-[![Ziad Tarek](https://img.shields.io/badge/Ziad%20Tarek-RERR-0F172A?style=flat-square&logo=github&logoColor=F87171)](#)
-[![Mamdouh Khaled](https://img.shields.io/badge/Mamdouh%20Khaled-CLI-0F172A?style=flat-square&logo=github&logoColor=F87171)](#)
+[![Seif Ahmed](https://img.shields.io/badge/Seif%20Ahmed-RERR-0F172A?style=flat-square&logo=github&logoColor=F87171)](#_)
+[![Ziad Tarek](https://img.shields.io/badge/Ziad%20Tarek-RERR-0F172A?style=flat-square&logo=github&logoColor=F87171)](#_)
+[![Mamdouh Khaled](https://img.shields.io/badge/Mamdouh%20Khaled-CLI-0F172A?style=flat-square&logo=github&logoColor=F87171)](#_)
 
 </div>
 
-<a><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
+<a href="#_"><img src="./assets/divider.svg" width="100%" alt="divider"/></a>
 
 ## 📚 Academic Deliverables
 
@@ -220,6 +220,6 @@ g++ -std=c++17 RoutingTable.cpp Node.cpp Network.cpp YourModule.cpp test_yourmod
 
 <br/><br/>
 
-<a><img src="./assets/footer-animated.svg" alt="AODV Footer" width="100%"/></a>
+<a href="#_"><img src="./assets/footer-animated.svg" alt="AODV Footer" width="100%"/></a>
 
 </div>
