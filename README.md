@@ -1,29 +1,38 @@
 <div id="top" align="center">
 
-<!-- Animated Cyber Wave Banner -->
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1120,45:1D4ED8,100:06B6D4&height=230&section=header&text=AODV%20Simulation&fontSize=54&fontColor=F8FAFC&animation=fadeIn&fontAlignY=36&desc=Ad%20hoc%20On-Demand%20Distance%20Vector%20Routing%20Protocol&descAlignY=58&descSize=16&descColor=BAE6FD" alt="AODV Simulation Banner"/>
+<!-- Custom Animated Cyber Hero Banner -->
+<img src="./assets/hero-banner.svg" alt="AODV Simulation Animated Banner" width="100%"/>
 
-<!-- Animated Typing Subtitle -->
+<br/>
+
+<!-- Animated Typing Tagline -->
 <a href="https://github.com/ZiadMorsy5/AODV-Simulation">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=3200&pause=1000&color=38BDF8&center=true&vCenter=true&width=720&lines=Pure+C%2B%2B+Network+Layer+Simulator+%E2%80%A2+Zero+Dependencies;RREQ+%E2%86%92+RREP+%E2%86%92+DATA+%E2%86%92+RERR+Auto-Healing+Lifecycle;Programming+for+Cybersecurity+%E2%80%A2+16-Member+Engineering+Team" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=17&duration=3000&pause=900&color=38BDF8&center=true&vCenter=true&width=760&lines=Zero+External+Dependencies+%E2%80%A2+Pure+Standard+C%2B%2B;RREQ+%E2%86%92+RREP+%E2%86%92+DATA+%E2%86%92+RERR+Self-Healing+Routing+Engine;16-Member+Engineering+Team+%E2%80%A2+Programming+for+Cybersecurity" alt="Typing SVG" />
 </a>
 
 <br/><br/>
 
-<!-- Shield Badges -->
+<!-- Primary Interactive Simulator CTA + Core Badges -->
+<a href="https://ziadmorsy5.github.io/AODV-Simulation/" target="_blank">
+  <img src="https://img.shields.io/badge/%F0%9F%9A%80%20LAUNCH%20INTERACTIVE%20SIMULATOR-LIVE%20WEB%20DEMO-0EA5E9?style=for-the-badge&logo=vercel&logoColor=white" alt="Launch Live Interactive Simulator"/>
+</a>
+
+<br/><br/>
+
 [![Language](https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](https://isocpp.org/)
 [![Protocol](https://img.shields.io/badge/AODV-RFC%203561-0EA5E9?style=for-the-badge&logo=cisco&logoColor=white)](https://datatracker.ietf.org/doc/html/rfc3561)
 [![Course](https://img.shields.io/badge/Programming%20for%20Cybersecurity-0F172A?style=for-the-badge&logo=hackthebox&logoColor=38BDF8)](https://github.com/ZiadMorsy5/AODV-Simulation)
 [![STL Only](https://img.shields.io/badge/Dependencies-STL%20Only-10B981?style=for-the-badge&logo=cmake&logoColor=white)](#-quick-start)
-[![Contributors](https://img.shields.io/badge/Team-16%20Members-F59E0B?style=for-the-badge&logo=github&logoColor=white)](#-project-team)
+[![Team](https://img.shields.io/badge/Contributors-16%20Members-F59E0B?style=for-the-badge&logo=github&logoColor=white)](#-project-team)
 
 <br/>
 
-<!-- Quick Navigation Bar -->
+<!-- Quick Navigation -->
 <h4>
+  <a href="#-live-protocol-simulation">Live Visualizer</a> •
+  <a href="#-console-execution-preview">Terminal</a> •
   <a href="#-overview">Overview</a> •
   <a href="#-protocol-lifecycle">Protocol Flow</a> •
-  <a href="#-network-topology">Topology</a> •
   <a href="#%EF%B8%8F-system-architecture">Architecture</a> •
   <a href="#-module-breakdown">Modules</a> •
   <a href="#-quick-start">Quick Start</a> •
@@ -32,45 +41,44 @@
 
 </div>
 
----
+<img src="./assets/divider.svg" width="100%" alt="divider"/>
+
+## 🌐 Live Protocol Simulation
+
+Watch the **6-node diamond ad hoc topology** cycle through primary delivery (`A → B → C → F`), link failure detection (`B ✕ C` + `RERR`), and automatic backup rerouting (`A → D → E → F`) — or **[try breaking the link yourself in the Live Interactive Web Simulator ↗](https://ziadmorsy5.github.io/AODV-Simulation/)**:
+
+<div align="center">
+  <a href="https://ziadmorsy5.github.io/AODV-Simulation/" target="_blank" title="Click to open the Interactive Web Simulator">
+    <img src="./assets/topology-animated.svg" alt="Live Animated AODV Topology" width="100%"/>
+  </a>
+</div>
+
+<img src="./assets/divider.svg" width="100%" alt="divider"/>
+
+## 🖥️ Console Execution Preview
+
+Live playback of compiling and executing the C++ simulation engine step-by-step:
+
+<div align="center">
+  <img src="./assets/terminal-animated.svg" alt="Animated AODV Console Terminal" width="100%"/>
+</div>
+
+<img src="./assets/divider.svg" width="100%" alt="divider"/>
 
 ## ⚡ Overview
 
 > [!IMPORTANT]
-> **AODV (Ad hoc On-Demand Distance Vector)** is a reactive routing protocol designed for wireless ad hoc networks (MANETs). Instead of maintaining full routing tables for every node continuously, routes are discovered **strictly on demand**, kept loop-free via **Destination Sequence Numbers**, and repaired automatically upon link failure.
+> **AODV (Ad hoc On-Demand Distance Vector)** is a reactive routing protocol for wireless ad hoc networks (MANETs). Routes are discovered **strictly on demand**, kept loop-free via **Destination Sequence Numbers**, and healed automatically upon link failure.
 
-Built from scratch in **Pure C++** for **Programming for Cybersecurity**, this simulator models every packet exchange step-by-step using a deterministic FIFO event queue — making it ideal for tracing routing table updates, control-plane overhead, and network resilience under link failures.
+Built from scratch in **Pure C++** for **Programming for Cybersecurity**, this simulator executes packet exchanges hop-by-hop via a deterministic FIFO queue — enabling full inspection of routing tables, control packets, and link-failure recovery.
 
-<br/>
+<div align="center">
+  <img src="./assets/features-animated.svg" alt="AODV Core Capabilities" width="100%"/>
+</div>
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🔍 On-Demand Discovery (RREQ)</h3>
-      Broadcast flooding across wireless neighbors with <code>(OriginatorID, RequestID)</code> duplicate suppression, automatic <b>Reverse Route</b> creation, and <b>D-Flag</b> (Destination-Only) control.
-    </td>
-    <td width="50%" valign="top">
-      <h3>↩️ Unicast Reply (RREP)</h3>
-      Loop-free reply generation from either the target destination or a fresh intermediate node, building valid <b>Forward Routes</b> hop-by-hop back to the originator.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>📦 Hop-by-Hop Delivery (DATA)</h3>
-      Forwards application payloads along active routes in the routing table, automatically triggering route discovery whenever a valid path is missing.
-    </td>
-    <td width="50%" valign="top">
-      <h3>🛡️ Self-Healing Links (RERR)</h3>
-      Handles both <b>Immediate</b> and <b>Silent Link Failures</b>, invalidates broken next-hop entries, propagates <code>RERR</code> upstream, and recovers via backup paths.
-    </td>
-  </tr>
-</table>
-
----
+<img src="./assets/divider.svg" width="100%" alt="divider"/>
 
 ## 🔄 Protocol Lifecycle
-
-Below is the end-to-end packet exchange simulated by the engine — from initial discovery to link break recovery:
 
 ```mermaid
 sequenceDiagram
@@ -106,93 +114,15 @@ sequenceDiagram
     end
 ```
 
----
-
-## 🌐 Network Topology
-
-The built-in interactive demo runs on a **6-node symmetric diamond topology** engineered to test primary routing, link failure (`B ✕ C`), and seamless rerouting through the backup branch (`A → D → E → F`):
-
-```text
-                       ┌───────────────────────────┐
-                       │    PRIMARY PATH (3 Hops)  │
-                       └───────────────────────────┘
-                           [ B ] ═══════════ [ C ]
-                          ╱         ✕             ╲
-                         ╱    (Link Failure Test)  ╲
-                [ A ] ══╝                           ╚══ [ F ]
-              (Origin)   ╲                         ╱   (Dest)
-                          ╲                       ╱
-                           [ D ] ═══════════ [ E ]
-                       ┌───────────────────────────┐
-                       │    BACKUP PATH (3 Hops)   │
-                       └───────────────────────────┘
-```
-
-<details>
-<summary><b>🖥️ Click to Preview Sample Console Execution Output</b></summary>
-
-```text
---- Running Simulation Step-by-Step ---
-
-[Step 1] A ---> B (RREQ)
-   [RREQ Packet] Orig: A | ReqID: 1 | Dest: F | OrigSeq: 1 | DestSeq: 0 | Hops: 0 | D-Flag: False
-[Step 2] A ---> D (RREQ)
-   [RREQ Packet] Orig: A | ReqID: 1 | Dest: F | OrigSeq: 1 | DestSeq: 0 | Hops: 0 | D-Flag: False
-...
-[Step 8] F ---> C (RREP)
-   [RREP Packet] Dest: F | DestSeq: 1 | Orig: A | Hops: 0 | Lifetime: 3000ms
-...
-+-------------------------------------------------------------+
-| Routing Table for Node: A                                   |
-+------------+------------+----------+----------+-------------+
-| Dest       | Next Hop   | Hops     | Seq#     | Status      |
-+------------+------------+----------+----------+-------------+
-| F          | B          | 3        | 1        | Valid       |
-+------------+------------+----------+----------+-------------+
-
-[NETWORK] Link between B and C disconnected.
-[NETWORK ERROR] Node B failed to forward DATA to C (Link Broken)!
-[RERR Packet] Unreachable Dest: F | DestSeq: 2 | Reported By: B
-```
-
-</details>
-
----
+<img src="./assets/divider.svg" width="100%" alt="divider"/>
 
 ## 🏗️ System Architecture
 
-The project follows a **4-layer decoupled architecture** where core infrastructure (`Team 1`) exposes clean interfaces consumed independently by the protocol modules (`Teams 2, 3, 4`):
+<div align="center">
+  <img src="./assets/architecture-animated.svg" alt="AODV System Architecture" width="100%"/>
+</div>
 
-```mermaid
-flowchart TD
-    Main["🖥️ main.cpp<br/>Interactive Menu & 6-Stage Demo"]:::ui
-    Net["🌐 Network (.h / .cpp)<br/>Topology Manager & FIFO Event Queue"]:::core
-    Node["📡 Node (.h / .cpp)<br/>State, Neighbors & Seen RREQ Cache"]:::core
-    RT["📋 RoutingTable (.h / .cpp)<br/>Freshness Rules & Route Invalidation"]:::core
-    Pkt["✉️ Packet.h<br/>RREQ • RREP • RERR • DATA • QueuedMessage"]:::core
-
-    Main --> Net
-    Net --> Node
-    Node --> RT
-    Node --> Pkt
-
-    subgraph Protocol["⚙️ Decoupled AODV Protocol Modules"]
-        direction LR
-        T2["🟦 Team 2: Discovery<br/>RREQ Init • Receive • Forward"]:::t2
-        T3["🟨 Team 3: Reply & Data<br/>RREP Send • Receive • DATA"]:::t3
-        T4["🟥 Team 4: Maintenance<br/>Link Failure • RERR Propagation"]:::t4
-    end
-
-    Node -.-> Protocol
-
-    classDef ui fill:#0F172A,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC;
-    classDef core fill:#1E293B,stroke:#60A5FA,stroke-width:2px,color:#E2E8F0;
-    classDef t2 fill:#064E3B,stroke:#34D399,stroke-width:2px,color:#ECFDF5;
-    classDef t3 fill:#451A03,stroke:#FBBF24,stroke-width:2px,color:#FFFBEB;
-    classDef t4 fill:#450A0A,stroke:#F87171,stroke-width:2px,color:#FEF2F2;
-```
-
----
+<img src="./assets/divider.svg" width="100%" alt="divider"/>
 
 ## 📂 Module Breakdown
 
@@ -223,12 +153,12 @@ A candidate route replaces an existing table entry if **any** of the following h
 
 </details>
 
----
+<img src="./assets/divider.svg" width="100%" alt="divider"/>
 
 ## 🚀 Quick Start
 
 > [!TIP]
-> No external libraries or build tools are required — any standard `g++` compiler (MinGW on Windows, GCC on Linux, Clang on macOS) compiles the entire simulator in a single command.
+> No external libraries or build tools are required — any standard `g++` compiler compiles the entire simulator in a single command.
 
 ### 1. Clone the Repository
 ```bash
@@ -255,55 +185,59 @@ g++ -std=c++17 RoutingTable.cpp Node.cpp Network.cpp YourModule.cpp test_yourmod
 .\test.exe
 ```
 
----
+<img src="./assets/divider.svg" width="100%" alt="divider"/>
 
 ## 👥 Project Team
 
 <div align="center">
-  <b>🎯 Project Coordinator & Overall Team Lead</b><br/>
-  <a href="https://github.com/ZiadMorsy5">
-    <img src="https://img.shields.io/badge/Ziad%20Morsy-Project%20Lead%20%26%20Coordinator-0EA5E9?style=for-the-badge&logo=github&logoColor=white" alt="Ziad Morsy"/>
-  </a>
+  <img src="./assets/team-animated.svg" alt="AODV Project Team" width="100%"/>
 </div>
 
 <br/>
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🟦 Team 1 — Core & Network Engine</h3>
-      <b>⭐ Group Leader (LG):</b> Nader Sabry<br/>
-      • Noureddine<br/>
-      • Hagar Hassan<br/>
-      • Menna
-    </td>
-    <td width="50%" valign="top">
-      <h3>🟩 Team 2 — Route Discovery (RREQ)</h3>
-      <b>⭐ Group Leader (LG):</b> Nourhan Reda<br/>
-      • Khaled Abdelgalil<br/>
-      • Mariam Abdelaal<br/>
-      • Malak Ahmed
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🟨 Team 3 — Reply & Data (RREP / DATA)</h3>
-      <b>⭐ Group Leader (LG):</b> Mostafa Ali<br/>
-      • Amr Ali<br/>
-      • Ziad Ahmed<br/>
-      • Khaled Mohamed
-    </td>
-    <td width="50%" valign="top">
-      <h3>🟥 Team 4 — Maintenance & Integration</h3>
-      <b>⭐ Group Leader (LG):</b> Ziad Morsy<br/>
-      • Seif Ahmed<br/>
-      • Ziad Tarek<br/>
-      • Mamdouh Khaled
-    </td>
-  </tr>
-</table>
+<div align="center">
+  <a href="https://github.com/ZiadMorsy5" target="_blank">
+    <img src="https://img.shields.io/badge/Ziad%20Morsy-Lead%20%26%20Coordinator-0EA5E9?style=for-the-badge&logo=github&logoColor=white" alt="Ziad Morsy GitHub"/>
+  </a>
+</div>
 
----
+<details>
+<summary><b>🔗 Team GitHub Profiles Directory (Click to Expand)</b></summary>
+
+<br/>
+
+<div align="center">
+
+<!-- Replace USERNAME with each member's GitHub username (or remove the <a> tag if they don't have one) -->
+**🟦 Team 1 — Core & Network Engine**  
+[![Nader Sabry](https://img.shields.io/badge/Nader%20Sabry-LG-0EA5E9?style=flat-square&logo=github&logoColor=white)](#)
+[![Noureddine](https://img.shields.io/badge/Noureddine-Core-0F172A?style=flat-square&logo=github&logoColor=38BDF8)](#)
+[![Hagar Hassan](https://img.shields.io/badge/Hagar%20Hassan-Core-0F172A?style=flat-square&logo=github&logoColor=38BDF8)](#)
+[![Menna](https://img.shields.io/badge/Menna-Core-0F172A?style=flat-square&logo=github&logoColor=38BDF8)](#)
+
+**🟩 Team 2 — Route Discovery (RREQ)**  
+[![Nourhan Reda](https://img.shields.io/badge/Nourhan%20Reda-LG-10B981?style=flat-square&logo=github&logoColor=white)](#)
+[![Khaled Abdelgalil](https://img.shields.io/badge/Khaled%20Abdelgalil-RREQ-0F172A?style=flat-square&logo=github&logoColor=34D399)](#)
+[![Mariam Abdelaal](https://img.shields.io/badge/Mariam%20Abdelaal-RREQ-0F172A?style=flat-square&logo=github&logoColor=34D399)](#)
+[![Malak Ahmed](https://img.shields.io/badge/Malak%20Ahmed-RREQ-0F172A?style=flat-square&logo=github&logoColor=34D399)](#)
+
+**🟨 Team 3 — Reply & Data (RREP / DATA)**  
+[![Mostafa Ali](https://img.shields.io/badge/Mostafa%20Ali-LG-F59E0B?style=flat-square&logo=github&logoColor=white)](#)
+[![Amr Ali](https://img.shields.io/badge/Amr%20Ali-RREP%2FDATA-0F172A?style=flat-square&logo=github&logoColor=FBBF24)](#)
+[![Ziad Ahmed](https://img.shields.io/badge/Ziad%20Ahmed-RREP%2FDATA-0F172A?style=flat-square&logo=github&logoColor=FBBF24)](#)
+[![Khaled Mohamed](https://img.shields.io/badge/Khaled%20Mohamed-RREP%2FDATA-0F172A?style=flat-square&logo=github&logoColor=FBBF24)](#)
+
+**🟥 Team 4 — Maintenance & Integration**  
+[![Ziad Morsy](https://img.shields.io/badge/Ziad%20Morsy-LG%20%26%20Lead-EF4444?style=flat-square&logo=github&logoColor=white)](https://github.com/ZiadMorsy5)
+[![Seif Ahmed](https://img.shields.io/badge/Seif%20Ahmed-RERR-0F172A?style=flat-square&logo=github&logoColor=F87171)](#)
+[![Ziad Tarek](https://img.shields.io/badge/Ziad%20Tarek-RERR-0F172A?style=flat-square&logo=github&logoColor=F87171)](#)
+[![Mamdouh Khaled](https://img.shields.io/badge/Mamdouh%20Khaled-CLI-0F172A?style=flat-square&logo=github&logoColor=F87171)](#)
+
+</div>
+
+</details>
+
+<img src="./assets/divider.svg" width="100%" alt="divider"/>
 
 ## 📚 Academic Deliverables
 
@@ -312,12 +246,16 @@ g++ -std=c++17 RoutingTable.cpp Node.cpp Network.cpp YourModule.cpp test_yourmod
 - **Technical Documentation:** Complete report backed by unit-test verification and console execution logs.
 - **Walkthrough Presentation:** Full architectural breakdown and live simulation demonstration.
 
----
+<br/>
 
 <div align="center">
 
-<a href="#top">⬆️ Back to Top</a>
+<a href="#top">
+  <img src="https://img.shields.io/badge/%E2%AC%86%EF%B8%8F%20Back%20to%20Top-0F172A?style=for-the-badge&logo=githubactions&logoColor=38BDF8" alt="Back to Top"/>
+</a>
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:06B6D4,55:1D4ED8,100:0B1120&height=110&section=footer" alt="Footer Wave"/>
+<br/><br/>
+
+<img src="./assets/footer-animated.svg" alt="AODV Footer" width="100%"/>
 
 </div>
