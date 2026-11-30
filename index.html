@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AODV Interactive Protocol Simulator</title>
+  <style>
+    :root {
+      --bg: #050814;
+      --surface: #0b1120;
+      --card: #0f172a;
+      --border: #1e293b;
+      --cyan: #38bdf8;
+      --indigo: #818cf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #f87171;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 15% 15%, rgba(6,182,212,0.12), transparent 40%),
+                  radial-gradient(circle at 85% 80%, rgba(99,102,241,0.12), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 22px;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    /* Header */
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 14px; padding: 18px 24px; border-radius: 16px;
+      background: rgba(11, 17, 32, 0.85); border: 1px solid var(--border);
+      backdrop-filter: blur(10px); margin-bottom: 18px;
+    }
+    .brand h1 {
+      font-size: 1.35rem; font-weight: 800; letter-spacing: 1px;
+      background: linear-gradient(90deg, #f8fafc, var(--cyan), var(--indigo));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .brand p { font-size: 0.82rem; color: var(--muted); margin-top: 3px; font-family: Consolas, monospace; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      font-family: Consolas, monospace; background: #082f49; border: 1px solid var(--cyan); color: #bae6fd;
+      transition: all 0.35s ease;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+
+    /* Controls */
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;
+    }
+    button {
+      cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 10px 16px; border-radius: 10px; font-size: 0.85rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: transform 0.18s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    button:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--cyan); box-shadow: 0 6px 18px rgba(56,189,248,0.18); }
+    button:active:not(:disabled) { transform: translateY(0); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-cyan { border-color: rgba(56,189,248,0.45); color: #7dd3fc; }
+    .btn-amber { border-color: rgba(251,191,36,0.45); color: #fde68a; }
+    .btn-rose { border-color: rgba(248,113,113,0.45); color: #fca5a5; }
+    .btn-emerald { border-color: rgba(52,211,153,0.45); color: #6ee7b7; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #4f46e5); border-color: transparent; color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: 0 8px 24px rgba(56,189,248,0.32); }
+
+    /* Main Grid */
+    .grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; }
+    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: rgba(11, 17, 32, 0.88); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px; position: relative; overflow: hidden;
+    }
+    .panel-title {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase;
+      color: var(--muted); font-family: Consolas, monospace; margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* Topology SVG */
+    svg#topo { width: 100%; height: auto; display: block; user-select: none; }
+    .link-line { stroke: #1e293b; stroke-width: 4; stroke-linecap: round; transition: stroke 0.35s ease, stroke-dasharray 0.35s ease, opacity 0.35s ease; }
+    .link-active-primary { stroke: var(--cyan); filter: drop-shadow(0 0 6px rgba(56,189,248,0.7)); }
+    .link-active-backup { stroke: var(--emerald); filter: drop-shadow(0 0 6px rgba(52,211,153,0.7)); }
+    .link-broken { stroke: var(--rose); stroke-dasharray: 8 8; opacity: 0.7; }
+    .clickable-link { cursor: pointer; stroke: transparent; stroke-width: 24; }
+
+    .node-group { cursor: pointer; }
+    .node-circle { fill: #0f172a; stroke: #475569; stroke-width: 2.5; transition: all 0.25s ease; }
+    .node-group:hover .node-circle { stroke: var(--cyan); filter: drop-shadow(0 0 10px rgba(56,189,248,0.65)); }
+    .node-selected .node-circle { stroke: var(--cyan); stroke-width: 3.5; fill: #132238; filter: drop-shadow(0 0 12px rgba(56,189,248,0.85)); }
+
+    /* Routing Table */
+    .node-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .tab {
+      padding: 5px 12px; border-radius: 8px; font-size: 0.8rem; font-family: Consolas, monospace;
+      background: #0f172a; border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab.active { background: #082f49; border-color: var(--cyan); color: #e0f2fe; font-weight: 700; }
+
+    table { width: 100%; border-collapse: collapse; font-family: Consolas, monospace; font-size: 0.82rem; }
+    th, td { padding: 9px 8px; text-align: left; border-bottom: 1px solid #1e293b; }
+    th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.8px; }
+    .badge-valid { color: var(--emerald); font-weight: 700; }
+    .badge-invalid { color: var(--rose); font-weight: 700; }
+    .empty-row { color: #64748b; text-align: center; padding: 20px !important; }
+
+    /* Live Console Log */
+    .log-box {
+      margin-top: 14px; background: #050814; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; height: 205px; overflow-y: auto; font-family: Consolas, monospace; font-size: 0.78rem;
+      line-height: 1.55;
+    }
+    .log-entry { margin-bottom: 4px; animation: fadeUp 0.25s ease; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .c-cyan { color: var(--cyan); }
+    .c-indigo { color: var(--indigo); }
+    .c-amber { color: var(--amber); }
+    .c-rose { color: var(--rose); }
+    .c-emerald { color: var(--emerald); }
+    .c-muted { color: var(--muted); }
+
+    footer {
+      margin-top: 18px; text-align: center; font-size: 0.8rem; color: var(--muted);
+      font-family: Consolas, monospace;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>AODV INTERACTIVE SIMULATOR</h1>
+        <p>Programming for Cybersecurity • Live Packet &amp; Routing Table Engine</p>
+      </div>
+      <div class="status-pill" id="statusPill">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">READY — CLICK ANY ACTION OR LINK B—C</span>
+      </div>
+    </header>
+
+    <div class="controls">
+      <button class="btn-primary" id="btnAuto" onclick="runAutoDemo()">▶ Auto-Play Full Demo</button>
+      <button class="btn-cyan" id="btnDiscover" onclick="discoverRoute()">1. Discover Route (RREQ / RREP)</button>
+      <button class="btn-amber" id="btnData" onclick="sendData()">2. Send DATA ("Hello F")</button>
+      <button class="btn-rose" id="btnBreak" onclick="toggleLinkBC()">3. Break / Restore Link B ✕ C</button>
+      <button class="btn-emerald" id="btnReset" onclick="resetSim()">↺ Reset Network</button>
+    </div>
+
+    <div class="grid">
+      <!-- Topology Canvas -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>6-Node Diamond Ad Hoc Topology</span>
+          <span style="color:var(--cyan);">Tip: Click Link B—C or Any Node</span>
+        </div>
+        <svg id="topo" viewBox="0 0 680 340">
+          <!-- Links -->
+          <line id="link-AB" class="link-line" x1="85" y1="170" x2="250" y2="80" />
+          <line id="link-BC" class="link-line" x1="250" y1="80" x2="430" y2="80" />
+          <line id="link-CF" class="link-line" x1="430" y1="80" x2="595" y2="170" />
+          <line id="link-AD" class="link-line" x1="85" y1="170" x2="250" y2="260" />
+          <line id="link-DE" class="link-line" x1="250" y1="260" x2="430" y2="260" />
+          <line id="link-EF" class="link-line" x1="430" y1="260" x2="595" y2="170" />
+
+          <!-- Invisible wider hitbox to click link B-C easily -->
+          <line class="clickable-link" x1="250" y1="80" x2="430" y2="80" onclick="toggleLinkBC()">
+            <title>Click to Break or Restore Link B — C</title>
+          </line>
+
+          <!-- Broken X icon on B-C -->
+          <g id="bcBreakIcon" style="opacity:0; transition:opacity 0.3s ease; pointer-events:none;">
+            <circle cx="340" cy="80" r="14" fill="#450a0a" stroke="#f87171" stroke-width="2" />
+            <text x="340" y="85" text-anchor="middle" fill="#fecaca" font-size="13" font-weight="800">✕</text>
+          </g>
+
+          <!-- Labels -->
+          <text x="340" y="52" text-anchor="middle" fill="#64748b" font-size="11" font-family="Consolas, monospace" font-weight="700">PRIMARY PATH (CLICK B—C TO TOGGLE)</text>
+          <text x="340" y="294" text-anchor="middle" fill="#64748b" font-size="11" font-family="Consolas, monospace" font-weight="700">BACKUP PATH (3 HOPS)</text>
+
+          <!-- Dynamic Packets Layer -->
+          <g id="packetLayer"></g>
+
+          <!-- Nodes -->
+          <g id="node-A" class="node-group node-selected" onclick="selectNode('A')">
+            <circle class="node-circle" cx="85" cy="170" r="26" />
+            <text x="85" y="176" text-anchor="middle" fill="#f8fafc" font-size="18" font-weight="800">A</text>
+            <text x="85" y="213" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-family="Consolas, monospace" font-weight="700">ORIGIN</text>
+          </g>
+          <g id="node-B" class="node-group" onclick="selectNode('B')">
+            <circle class="node-circle" cx="250" cy="80" r="23" />
+            <text x="250" y="86" text-anchor="middle" fill="#f8fafc" font-size="17" font-weight="700">B</text>
+          </g>
+          <g id="node-C" class="node-group" onclick="selectNode('C')">
+            <circle class="node-circle" cx="430" cy="80" r="23" />
+            <text x="430" y="86" text-anchor="middle" fill="#f8fafc" font-size="17" font-weight="700">C</text>
+          </g>
+          <g id="node-D" class="node-group" onclick="selectNode('D')">
+            <circle class="node-circle" cx="250" cy="260" r="23" />
+            <text x="250" y="266" text-anchor="middle" fill="#f8fafc" font-size="17" font-weight="700">D</text>
+          </g>
+          <g id="node-E" class="node-group" onclick="selectNode('E')">
+            <circle class="node-circle" cx="430" cy="260" r="23" />
+            <text x="430" y="266" text-anchor="middle" fill="#f8fafc" font-size="17" font-weight="700">E</text>
+          </g>
+          <g id="node-F" class="node-group" onclick="selectNode('F')">
+            <circle class="node-circle" cx="595" cy="170" r="26" />
+            <text x="595" y="176" text-anchor="middle" fill="#f8fafc" font-size="18" font-weight="800">F</text>
+            <text x="595" y="213" text-anchor="middle" fill="#818cf8" font-size="10.5" font-family="Consolas, monospace" font-weight="700">DEST</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Inspector & Console -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>Live Routing Table Inspector</span>
+          <span id="inspectedLabel" style="color:var(--cyan);">Node A</span>
+        </div>
+        <div class="node-tabs" id="nodeTabs"></div>
+        <table>
+          <thead>
+            <tr><th>Dest</th><th>Next Hop</th><th>Hops</th><th>Seq#</th><th>Status</th></tr>
+          </thead>
+          <tbody id="rtBody"></tbody>
+        </table>
+
+        <div class="panel-title" style="margin-top:16px; margin-bottom:6px;">
+          <span>Packet Event Queue Log</span>
+          <span style="color:#64748b;">FIFO</span>
+        </div>
+        <div class="log-box" id="logBox"></div>
+      </div>
+    </div>
+
+    <footer>
+      Built for <b>AODV-Simulation (C++)</b> • <a href="https://github.com/ZiadMorsy5/AODV-Simulation" target="_blank">View Source on GitHub ↗</a>
+    </footer>
+  </div>
+
+  <script>
+    const POS = {
+      A: { x: 85, y: 170 }, B: { x: 250, y: 80 }, C: { x: 430, y: 80 },
+      D: { x: 250, y: 260 }, E: { x: 430, y: 260 }, F: { x: 595, y: 170 }
+    };
+    const NODES = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+    let linkBCUp = true;
+    let selectedNode = 'A';
+    let destSeq = 0;
+    let reqID = 0;
+    let busy = false;
+    let tables = {};
+
+    function initTables() {
+      tables = { A: {}, B: {}, C: {}, D: {}, E: {}, F: {} };
+    }
+
+    function setBusy(state) {
+      busy = state;
+      ['btnAuto', 'btnDiscover', 'btnData', 'btnBreak', 'btnReset'].forEach(id => {
+        document.getElementById(id).disabled = state;
+      });
+    }
+
+    function setStatus(text, color = '#38bdf8', bg = '#082f49') {
+      const pill = document.getElementById('statusPill');
+      const dot = document.getElementById('statusDot');
+      document.getElementById('statusText').textContent = text;
+      pill.style.borderColor = color;
+      pill.style.background = bg;
+      dot.style.background = color;
+      dot.style.boxShadow = `0 0 8px ${color}`;
+    }
+
+    function log(tag, msg, cls = 'c-cyan') {
+      const box = document.getElementById('logBox');
+      const div = document.createElement('div');
+      div.className = 'log-entry';
+      div.innerHTML = `<span class="${cls}"><b>[${tag}]</b></span> ${msg}`;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function selectNode(id) {
+      selectedNode = id;
+      NODES.forEach(n => {
+        document.getElementById(`node-${n}`).classList.toggle('node-selected', n === id);
+      });
+      renderTabs();
+      renderTable();
+    }
+
+    function renderTabs() {
+      const wrap = document.getElementById('nodeTabs');
+      wrap.innerHTML = NODES.map(n =>
+        `<span class="tab ${n === selectedNode ? 'active' : ''}" onclick="selectNode('${n}')">Node ${n}</span>`
+      ).join('');
+      document.getElementById('inspectedLabel').textContent = `Node ${selectedNode}`;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('rtBody');
+      const entries = Object.values(tables[selectedNode]);
+      if (!entries.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-row">(Empty Table — No routes yet)</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = entries.map(r => `
+        <tr>
+          <td><b>${r.dest}</b></td>
+          <td>${r.next}</td>
+          <td>${r.hops}</td>
+          <td>${r.seq}</td>
+          <td class="${r.valid ? 'badge-valid' : 'badge-invalid'}">${r.valid ? 'Valid' : 'Invalid'}</td>
+        </tr>
+      `).join('');
+    }
+
+    function setRoute(node, dest, next, hops, seq, valid = true) {
+      tables[node][dest] = { dest, next, hops, seq, valid };
+      if (node === selectedNode) renderTable();
+    }
+
+    function clearLinkHighlights() {
+      ['AB', 'BC', 'CF', 'AD', 'DE', 'EF'].forEach(k => {
+        const el = document.getElementById(`link-${k}`);
+        el.classList.remove('link-active-primary', 'link-active-backup');
+      });
+    }
+
+    function animatePacket(from, to, color, label, duration = 520) {
+      return new Promise(resolve => {
+        const layer = document.getElementById('packetLayer');
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('r', '7');
+        c.setAttribute('fill', color);
+        c.style.filter = `drop-shadow(0 0 8px ${color})`;
+
+        const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        t.setAttribute('y', '-12');
+        t.setAttribute('text-anchor', 'middle');
+        t.setAttribute('fill', color);
+        t.setAttribute('font-size', '10.5');
+        t.setAttribute('font-family', 'Consolas, monospace');
+        t.setAttribute('font-weight', '700');
+        t.textContent = label;
+
+        g.appendChild(c);
+        g.appendChild(t);
+        layer.appendChild(g);
+
+        const p1 = POS[from], p2 = POS[to];
+        const start = performance.now();
+        function frame(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const ease = progress < 0.5 ? 2 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+          const x = p1.x + (p2.x - p1.x) * ease;
+          const y = p1.y + (p2.y - p1.y) * ease;
+          g.setAttribute('transform', `translate(${x}, ${y})`);
+          if (progress < 1) requestAnimationFrame(frame);
+          else { layer.removeChild(g); resolve(); }
+        }
+        requestAnimationFrame(frame);
+      });
+    }
+
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+
+    async function discoverRoute(autoMode = false) {
+      if (busy && !autoMode) return;
+      if (!autoMode) setBusy(true);
+      reqID++;
+      destSeq++;
+      clearLinkHighlights();
+      setStatus(`DISCOVERING ROUTE (RREQ #${reqID})...`, '#38bdf8', '#082f49');
+      log('RREQ', `Node A broadcasts RREQ #${reqID} seeking F`, 'c-cyan');
+
+      // Hop 1
+      await Promise.all([
+        animatePacket('A', 'B', '#38bdf8', 'RREQ'),
+        animatePacket('A', 'D', '#38bdf8', 'RREQ')
+      ]);
+      setRoute('B', 'A', 'A', 1, reqID, true);
+      setRoute('D', 'A', 'A', 1, reqID, true);
+
+      // Hop 2
+      const hop2 = [animatePacket('D', 'E', '#38bdf8', 'RREQ')];
+      if (linkBCUp) hop2.push(animatePacket('B', 'C', '#38bdf8', 'RREQ'));
+      else log('INFO', 'Node B cannot forward RREQ to C (Link B—C broken)', 'c-muted');
+      await Promise.all(hop2);
+
+      setRoute('E', 'A', 'D', 2, reqID, true);
+      if (linkBCUp) setRoute('C', 'A', 'B', 2, reqID, true);
+
+      // Hop 3
+      const hop3 = [animatePacket('E', 'F', '#38bdf8', 'RREQ')];
+      if (linkBCUp) hop3.push(animatePacket('C', 'F', '#38bdf8', 'RREQ'));
+      await Promise.all(hop3);
+
+      // RREP back on active branch
+      const path = linkBCUp ? ['F', 'C', 'B', 'A'] : ['F', 'E', 'D', 'A'];
+      setRoute('F', 'A', path[1], 3, reqID, true);
+      log('RREP', `Node F sends Unicast RREP (DestSeq: ${destSeq}) via ${path.join(' → ')}`, 'c-indigo');
+
+      for (let i = 0; i < path.length - 1; i++) {
+        await animatePacket(path[i], path[i + 1], '#818cf8', 'RREP', 480);
+        setRoute(path[i + 1], 'F', path[i], i + 1, destSeq, true);
+      }
+
+      if (linkBCUp) {
+        ['AB', 'BC', 'CF'].forEach(k => document.getElementById(`link-${k}`).classList.add('link-active-primary'));
+        setStatus('PRIMARY ROUTE ACTIVE (A → B → C → F)', '#38bdf8', '#082f49');
+      } else {
+        ['AD', 'DE', 'EF'].forEach(k => document.getElementById(`link-${k}`).classList.add('link-active-backup'));
+        setStatus('BACKUP ROUTE ACTIVE (A → D → E → F)', '#34d399', '#064e3b');
+      }
+      log('ROUTE', `Forward route established at Node A → Next Hop: ${path[2]} (3 Hops)`, 'c-emerald');
+      if (!autoMode) setBusy(false);
+    }
+
+    async function sendData(autoMode = false) {
+      if (busy && !autoMode) return;
+      if (!autoMode) setBusy(true);
+
+      const routeA = tables.A['F'];
+      if (!routeA || !routeA.valid) {
+        log('DATA', 'No valid route at Node A! Triggering On-Demand Discovery...', 'c-amber');
+        await discoverRoute(true);
+      }
+
+      const activeNext = tables.A['F'].next;
+      if (activeNext === 'B') {
+        setStatus('FORWARDING DATA VIA PRIMARY PATH...', '#fbbf24', '#451a03');
+        log('DATA', 'Node A sends "Hello F" → B', 'c-amber');
+        await animatePacket('A', 'B', '#fbbf24', 'DATA');
+
+        if (!linkBCUp) {
+          log('ERROR', 'Node B failed to forward DATA to C (Link Broken)!', 'c-rose');
+          await triggerRERR();
+          if (!autoMode) setBusy(false);
+          return;
+        }
+        await animatePacket('B', 'C', '#fbbf24', 'DATA');
+        await animatePacket('C', 'F', '#fbbf24', 'DATA');
+        log('DELIVERED', 'Node F received "Hello F" via Primary Path (A → B → C → F)', 'c-emerald');
+        setStatus('DATA DELIVERED (PRIMARY PATH)', '#34d399', '#064e3b');
+      } else {
+        setStatus('FORWARDING DATA VIA BACKUP PATH...', '#34d399', '#064e3b');
+        log('DATA', 'Node A sends "Hello F" → D → E → F', 'c-amber');
+        await animatePacket('A', 'D', '#fbbf24', 'DATA');
+        await animatePacket('D', 'E', '#fbbf24', 'DATA');
+        await animatePacket('E', 'F', '#fbbf24', 'DATA');
+        log('DELIVERED', 'Node F received "Hello F" via Backup Path (A → D → E → F)', 'c-emerald');
+        setStatus('DATA DELIVERED (AUTO-HEALED BACKUP)', '#34d399', '#064e3b');
+      }
+
+      if (!autoMode) setBusy(false);
+    }
+
+    async function triggerRERR() {
+      destSeq++;
+      if (tables.B['F']) tables.B['F'].valid = false;
+      if (tables.B['F']) tables.B['F'].seq = destSeq;
+      renderTable();
+
+      setStatus('LINK B ✕ C BROKEN — PROPAGATING RERR', '#f87171', '#450a0a');
+      log('RERR', `Node B sends RERR → A (Unreachable: F | Seq: ${destSeq})`, 'c-rose');
+      await animatePacket('B', 'A', '#f87171', 'RERR', 560);
+
+      if (tables.A['F']) {
+        tables.A['F'].valid = false;
+        tables.A['F'].seq = destSeq;
+      }
+      clearLinkHighlights();
+      renderTable();
+      log('INVALIDATE', 'Node A marked route to F as INVALID (Next Hop B down)', 'c-rose');
+    }
+
+    async function toggleLinkBC(autoMode = false) {
+      if (busy && !autoMode) return;
+      if (!autoMode) setBusy(true);
+
+      linkBCUp = !linkBCUp;
+      const line = document.getElementById('link-BC');
+      const icon = document.getElementById('bcBreakIcon');
+
+      if (!linkBCUp) {
+        line.classList.remove('link-active-primary');
+        line.classList.add('link-broken');
+        icon.style.opacity = '1';
+        log('NETWORK', 'Link B — C disconnected!', 'c-rose');
+
+        if (tables.B['F'] && tables.B['F'].valid) {
+          await triggerRERR();
+        } else {
+          setStatus('LINK B ✕ C DISCONNECTED', '#f87171', '#450a0a');
+        }
+      } else {
+        line.classList.remove('link-broken');
+        icon.style.opacity = '0';
+        log('NETWORK', 'Link B — C restored online.', 'c-emerald');
+        setStatus('LINK B — C RESTORED', '#34d399', '#064e3b');
+      }
+
+      if (!autoMode) setBusy(false);
+    }
+
+    async function runAutoDemo() {
+      if (busy) return;
+      setBusy(true);
+      resetSim(true);
+      await wait(400);
+      await discoverRoute(true);
+      await wait(650);
+      await sendData(true);
+      await wait(750);
+      await toggleLinkBC(true);
+      await wait(850);
+      log('RECOVERY', 'Node A re-sends DATA → triggers automatic backup discovery...', 'c-emerald');
+      await sendData(true);
+      setBusy(false);
+    }
+
+    function resetSim(silent = false) {
+      if (busy && !silent) return;
+      linkBCUp = true;
+      destSeq = 0;
+      reqID = 0;
+      initTables();
+      clearLinkHighlights();
+      document.getElementById('link-BC').classList.remove('link-broken');
+      document.getElementById('bcBreakIcon').style.opacity = '0';
+      document.getElementById('logBox').innerHTML = '';
+      renderTabs();
+      renderTable();
+      setStatus('READY — CLICK ANY ACTION OR LINK B—C', '#38bdf8', '#082f49');
+      log('SYSTEM', '6-node diamond topology initialized (A-B-C-F / A-D-E-F).', 'c-muted');
+    }
+
+    resetSim(true);
+  </script>
+</body>
+</html>
