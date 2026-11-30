@@ -1,0 +1,252 @@
+<svg viewBox="0 0 1000 430" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+
+    <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    /* 12s Master Lifecycle:
+       0% - 34%  : Phase 1 (Primary A-&gt;B-&gt;C-&gt;F active in Cyan)
+       35% - 66% : Phase 2 (Link B-C breaks in Red + RERR B-&gt;A)
+       67% - 100%: Phase 3 (Backup A-&gt;D-&gt;E-&gt;F recovers in Emerald) */
+
+    .hud-dot { animation: hudBlink 1.5s ease-in-out infinite; }
+    .phase1-badge { animation: showP1 12s linear infinite; }
+    .phase2-badge { animation: showP2 12s linear infinite; }
+    .phase3-badge { animation: showP3 12s linear infinite; }
+
+    .primary-flow {
+      stroke-dasharray: 12 14;
+      animation: primaryAnim 12s linear infinite;
+    }
+    .primary-beam {
+      stroke-dasharray: 95 700;
+      animation: primaryBeam 12s linear infinite;
+    }
+
+    .link-bc-fail {
+      animation: bcFail 12s linear infinite;
+    }
+    .fail-badge {
+      animation: showFailX 12s linear infinite;
+    }
+    .rerr-pulse {
+      stroke-dasharray: 45 260;
+      animation: rerrMove 12s linear infinite;
+    }
+    .rerr-label {
+      animation: showP2 12s linear infinite;
+    }
+
+    .backup-flow {
+      stroke-dasharray: 12 14;
+      animation: backupAnim 12s linear infinite;
+    }
+    .backup-beam {
+      stroke-dasharray: 95 700;
+      animation: backupBeam 12s linear infinite;
+    }
+
+    .ring-pulse { animation: ringBeat 2.5s ease-in-out infinite; }
+
+    @keyframes hudBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    @keyframes ringBeat {
+      0%, 100% { stroke-opacity: 0.25; }
+      50% { stroke-opacity: 0.9; }
+    }
+
+    @keyframes showP1 {
+      0%, 32% { opacity: 1; }
+      35%, 97% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes showP2 {
+      0%, 33% { opacity: 0; }
+      36%, 64% { opacity: 1; }
+      67%, 100% { opacity: 0; }
+    }
+    @keyframes showP3 {
+      0%, 65% { opacity: 0; }
+      68%, 97% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes primaryAnim {
+      0% { opacity: 1; stroke-dashoffset: 0; }
+      33% { opacity: 1; stroke-dashoffset: -156; }
+      36%, 98% { opacity: 0; stroke-dashoffset: -156; }
+      100% { opacity: 1; stroke-dashoffset: 0; }
+    }
+    @keyframes primaryBeam {
+      0% { opacity: 1; stroke-dashoffset: 95; }
+      32% { opacity: 1; stroke-dashoffset: -750; }
+      35%, 100% { opacity: 0; stroke-dashoffset: -750; }
+    }
+
+    @keyframes bcFail {
+      0%, 34% { opacity: 0; }
+      37%, 45%, 53%, 61% { opacity: 1; stroke: #EF4444; }
+      41%, 49%, 57% { opacity: 0.25; stroke: #EF4444; }
+      66%, 97% { opacity: 0.45; stroke: #991B1B; }
+      100% { opacity: 0; }
+    }
+    @keyframes showFailX {
+      0%, 34% { opacity: 0; }
+      37%, 96% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    @keyframes rerrMove {
+      0%, 36% { opacity: 0; stroke-dashoffset: 45; }
+      38% { opacity: 1; stroke-dashoffset: 45; }
+      63% { opacity: 1; stroke-dashoffset: -260; }
+      66%, 100% { opacity: 0; stroke-dashoffset: -260; }
+    }
+
+    @keyframes backupAnim {
+      0%, 65% { opacity: 0; stroke-dashoffset: 0; }
+      68% { opacity: 1; stroke-dashoffset: 0; }
+      97% { opacity: 1; stroke-dashoffset: -156; }
+      100% { opacity: 0; stroke-dashoffset: -156; }
+    }
+    @keyframes backupBeam {
+      0%, 66% { opacity: 0; stroke-dashoffset: 95; }
+      68% { opacity: 1; stroke-dashoffset: 95; }
+      97% { opacity: 1; stroke-dashoffset: -750; }
+      100% { opacity: 0; stroke-dashoffset: -750; }
+    }
+  </style>
+
+  
+  <rect width="1000" height="430" rx="18" fill="url(#cardBg)" stroke="#1E293B" stroke-width="1.5" />
+
+  
+  <rect x="0" y="0" width="1000" height="54" rx="18" fill="#0B1120" />
+  <line x1="0" y1="54" x2="1000" y2="54" stroke="#1E293B" stroke-width="1" />
+  <circle class="hud-dot" cx="28" cy="27" r="5" fill="#38BDF8" filter="url(#glowSoft)" />
+  <text x="44" y="32" fill="#E2E8F0" font-family="&#39;Consolas&#39;, monospace" font-size="13.5" font-weight="700" letter-spacing="1.2">
+    AODV LIVE TOPOLOGY SIMULATOR
+  </text>
+
+  
+  <g class="phase1-badge" transform="translate(615, 13)">
+    <rect width="360" height="28" rx="14" fill="#082F49" stroke="#0EA5E9" stroke-width="1" />
+    <text x="180" y="19" text-anchor="middle" fill="#7DD3FC" font-family="&#39;Consolas&#39;, monospace" font-size="12" font-weight="700">
+      PHASE 1: PRIMARY ROUTE (A → B → C → F)
+    </text>
+  </g>
+
+  <g class="phase2-badge" transform="translate(615, 13)">
+    <rect width="360" height="28" rx="14" fill="#450A0A" stroke="#EF4444" stroke-width="1" />
+    <text x="180" y="19" text-anchor="middle" fill="#FCA5A5" font-family="&#39;Consolas&#39;, monospace" font-size="12" font-weight="700">
+      PHASE 2: LINK BREAK B ✕ C • RERR SENT
+    </text>
+  </g>
+
+  <g class="phase3-badge" transform="translate(615, 13)">
+    <rect width="360" height="28" rx="14" fill="#064E3B" stroke="#10B981" stroke-width="1" />
+    <text x="180" y="19" text-anchor="middle" fill="#6EE7B7" font-family="&#39;Consolas&#39;, monospace" font-size="12" font-weight="700">
+      PHASE 3: AUTO-HEAL BACKUP (A → D → E → F)
+    </text>
+  </g>
+
+  
+  <g stroke="#1E293B" stroke-width="3.5" stroke-linecap="round" fill="none">
+    <path d="M 150 225 L 380 125 L 620 125 L 850 225" />
+    <path d="M 150 225 L 380 325 L 620 325 L 850 225" />
+  </g>
+
+  
+  <text x="500" y="96" text-anchor="middle" fill="#64748B" font-family="&#39;Segoe UI&#39;, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.8">
+    PRIMARY PATH (3 HOPS)
+  </text>
+  <text x="500" y="362" text-anchor="middle" fill="#64748B" font-family="&#39;Segoe UI&#39;, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.8">
+    BACKUP PATH (3 HOPS)
+  </text>
+
+  
+  <path class="primary-flow" d="M 150 225 L 380 125 L 620 125 L 850 225" fill="none" stroke="#0EA5E9" stroke-width="3.5" stroke-linecap="round" />
+  <path class="primary-beam" d="M 150 225 L 380 125 L 620 125 L 850 225" fill="none" stroke="#38BDF8" stroke-width="5.5" stroke-linecap="round" filter="url(#glowSoft)" />
+
+  
+  <line class="link-bc-fail" x1="380" y1="125" x2="620" y2="125" stroke="#EF4444" stroke-width="4" stroke-dasharray="7 7" />
+  <g class="fail-badge">
+    <circle cx="500" cy="125" r="15" fill="#450A0A" stroke="#EF4444" stroke-width="2" filter="url(#glowSoft)" />
+    <text x="500" y="130" text-anchor="middle" fill="#FCA5A5" font-family="&#39;Segoe UI&#39;, Arial, sans-serif" font-size="14" font-weight="800">✕</text>
+  </g>
+  <path class="rerr-pulse" d="M 380 125 L 150 225" fill="none" stroke="#EF4444" stroke-width="5" stroke-linecap="round" filter="url(#glowSoft)" />
+  <g class="rerr-label" transform="translate(212, 134)">
+    <rect width="74" height="22" rx="6" fill="#450A0A" stroke="#EF4444" stroke-width="1" />
+    <text x="37" y="15" text-anchor="middle" fill="#FECACA" font-family="&#39;Consolas&#39;, monospace" font-size="11" font-weight="700">← RERR</text>
+  </g>
+
+  
+  <path class="backup-flow" d="M 150 225 L 380 325 L 620 325 L 850 225" fill="none" stroke="#059669" stroke-width="3.5" stroke-linecap="round" />
+  <path class="backup-beam" d="M 150 225 L 380 325 L 620 325 L 850 225" fill="none" stroke="#34D399" stroke-width="5.5" stroke-linecap="round" filter="url(#glowSoft)" />
+
+  
+  
+  <g>
+    <circle class="ring-pulse" cx="150" cy="225" r="34" fill="none" stroke="#38BDF8" stroke-width="1.5" />
+    <circle cx="150" cy="225" r="26" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5" filter="url(#glowSoft)" />
+    <text x="150" y="232" text-anchor="middle" fill="#F8FAFC" font-family="&#39;Segoe UI&#39;, Arial, sans-serif" font-size="20" font-weight="800">A</text>
+    <text x="150" y="274" text-anchor="middle" fill="#38BDF8" font-family="&#39;Consolas&#39;, monospace" font-size="11.5" font-weight="700">ORIGIN</text>
+  </g>
+
+  
+  <g>
+    <circle cx="380" cy="125" r="24" fill="#0F172A" stroke="#64748B" stroke-width="2.2" />
+    <text x="380" y="132" text-anchor="middle" fill="#F8FAFC" font-family="&#39;Segoe UI&#39;, Arial, sans-serif" font-size="19" font-weight="700">B</text>
+  </g>
+
+  
+  <g>
+    <circle cx="620" cy="125" r="24" fill="#0F172A" stroke="#64748B" stroke-width="2.2" />
+    <text x="620" y="132" text-anchor="middle" fill="#F8FAFC" font-family="&#39;Segoe UI&#39;, Arial, sans-serif" font-size="19" font-weight="700">C</text>
+  </g>
+
+  
+  <g>
+    <circle cx="380" cy="325" r="24" fill="#0F172A" stroke="#64748B" stroke-width="2.2" />
+    <text x="380" y="332" text-anchor="middle" fill="#F8FAFC" font-family="&#39;Segoe UI&#39;, Arial, sans-serif" font-size="19" font-weight="700">D</text>
+  </g>
+
+  
+  <g>
+    <circle cx="620" cy="325" r="24" fill="#0F172A" stroke="#64748B" stroke-width="2.2" />
+    <text x="620" y="332" text-anchor="middle" fill="#F8FAFC" font-family="&#39;Segoe UI&#39;, Arial, sans-serif" font-size="19" font-weight="700">E</text>
+  </g>
+
+  
+  <g>
+    <circle class="ring-pulse" cx="850" cy="225" r="34" fill="none" stroke="#818CF8" stroke-width="1.5" />
+    <circle cx="850" cy="225" r="26" fill="#0F172A" stroke="#818CF8" stroke-width="2.5" filter="url(#glowSoft)" />
+    <text x="850" y="232" text-anchor="middle" fill="#F8FAFC" font-family="&#39;Segoe UI&#39;, Arial, sans-serif" font-size="20" font-weight="800">F</text>
+    <text x="850" y="274" text-anchor="middle" fill="#A5B4FC" font-family="&#39;Consolas&#39;, monospace" font-size="11.5" font-weight="700">DESTINATION</text>
+  </g>
+
+  
+  <line x1="30" y1="386" x2="970" y2="386" stroke="#1E293B" stroke-width="1" />
+  <g transform="translate(185, 412)" font-family="&#39;Consolas&#39;, monospace" font-size="12" fill="#94A3B8">
+    <circle cx="0" cy="-4" r="5" fill="#38BDF8" />
+    <text x="14" y="0">RREQ / DATA (Primary)</text>
+
+    <circle cx="220" cy="-4" r="5" fill="#EF4444" />
+    <text x="234" y="0">Link Failure &amp; RERR</text>
+
+    <circle cx="430" cy="-4" r="5" fill="#34D399" />
+    <text x="444" y="0">Auto-Healing Backup</text>
+  </g>
+</svg>
