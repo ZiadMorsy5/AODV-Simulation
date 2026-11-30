@@ -7,7 +7,7 @@
 
 <!-- Animated Typing Tagline -->
 <a href="https://github.com/ZiadMorsy5/AODV-Simulation">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=17&duration=3000&pause=900&color=38BDF8&center=true&vCenter=true&width=760&lines=Zero+External+Dependencies+%E2%80%A2+Pure+Standard+C%2B%2B;RREQ+%E2%86%92+RREP+%E2%86%92+DATA+%E2%86%92+RERR+Self-Healing+Routing+Engine;16-Member+Engineering+Team+%E2%80%A2+Programming+for+Cybersecurity" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=17&duration=3000&pause=900&color=38BDF8&center=true&vCenter=true&width=760&lines=Zero+External+Dependencies+%E2%80%A2+Pure+Standard+C%2B%2B;RREQ+%E2%86%92+RREP+%E2%86%92+DATA+%E2%86%92+RERR+Self-Healing+Routing+Engine;White+Wolf+Team+%E2%80%A2+Programming+for+Cybersecurity" alt="Typing SVG" />
 </a>
 
 <br/><br/>
@@ -23,8 +23,8 @@
 [![Protocol](https://img.shields.io/badge/AODV-RFC%203561-0EA5E9?style=for-the-badge&logo=cisco&logoColor=white)](https://datatracker.ietf.org/doc/html/rfc3561)
 [![Course](https://img.shields.io/badge/Programming%20for%20Cybersecurity-0F172A?style=for-the-badge&logo=hackthebox&logoColor=38BDF8)](https://github.com/ZiadMorsy5/AODV-Simulation)
 [![STL Only](https://img.shields.io/badge/Dependencies-STL%20Only-10B981?style=for-the-badge&logo=cmake&logoColor=white)](#-quick-start)
-[![Team](https://img.shields.io/badge/Contributors-16%20Members-F59E0B?style=for-the-badge&logo=github&logoColor=white)](#-project-team)
-
+[![Team](https://img.shields.io/badge/Team-White%20Wolf-F59E0B?style=for-the-badge&logo=github&logoColor=white)](#-project-team)
+[![License: MIT](https://img.shields.io/badge/License-MIT-A855F7?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](./LICENSE)
 <br/>
 
 <!-- Quick Navigation -->
