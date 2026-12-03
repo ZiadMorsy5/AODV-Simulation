@@ -180,14 +180,14 @@ g++ -std=c++17 RoutingTable.cpp Node.cpp Network.cpp YourModule.cpp test_yourmod
   <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Nader%20Sabry-LG-0EA5E9?style=flat-square&logo=github&logoColor=white" alt="Nader Sabry"/></a>
   <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Noureddine-Core-0F172A?style=flat-square&logo=github&logoColor=38BDF8" alt="Noureddine"/></a>
   <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Hagar%20Hassan-Core-0F172A?style=flat-square&logo=github&logoColor=38BDF8" alt="Hagar Hassan"/></a>
-  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Menna-Core-0F172A?style=flat-square&logo=github&logoColor=38BDF8" alt="Menna"/></a>
+  <a href="https://github.com/mennaharbyy1-byte" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Menna-Core-0F172A?style=flat-square&logo=github&logoColor=38BDF8" alt="Menna"/></a>
 </p>
 
 <p>
   <b>🟩 Team 2 — Route Discovery (RREQ)</b><br/>
-  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Nourhan%20Reda-LG-10B981?style=flat-square&logo=github&logoColor=white" alt="Nourhan Reda"/></a>
- <a href="https://github.com/khaled42x" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Khaled%20Abdelgalil-RREQ-0F172A?style=flat-square&logo=github&logoColor=34D399" alt="Khaled Abdelgalil"/></a>
-  <a href="[https://github.com/khaled42x](https://github.com/khaled42x)" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Mariam%20Abdelaal-RREQ-0F172A?style=flat-square&logo=github&logoColor=34D399" alt="Mariam Abdelaal"/></a>
+  <a href="https://github.com/nourhan919" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Nourhan%20Reda-LG-10B981?style=flat-square&logo=github&logoColor=white" alt="Nourhan Reda"/></a>
+  <a href="https://github.com/khaled42x" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Khaled%20Abdelgalil-RREQ-0F172A?style=flat-square&logo=github&logoColor=34D399" alt="Khaled Abdelgalil"/></a>
+  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Mariam%20Abdelaal-RREQ-0F172A?style=flat-square&logo=github&logoColor=34D399" alt="Mariam Abdelaal"/></a>
   <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Malak%20Ahmed-RREQ-0F172A?style=flat-square&logo=github&logoColor=34D399" alt="Malak Ahmed"/></a>
 </p>
 
@@ -195,7 +195,7 @@ g++ -std=c++17 RoutingTable.cpp Node.cpp Network.cpp YourModule.cpp test_yourmod
   <b>🟨 Team 3 — Reply &amp; Data (RREP / DATA)</b><br/>
   <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Mostafa%20Ali-LG-F59E0B?style=flat-square&logo=github&logoColor=white" alt="Mostafa Ali"/></a>
   <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Amr%20Ali-RREP%2FDATA-0F172A?style=flat-square&logo=github&logoColor=FBBF24" alt="Amr Ali"/></a>
-  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Ziad%20Ahmed-RREP%2FDATA-0F172A?style=flat-square&logo=github&logoColor=FBBF24" alt="Ziad Ahmed"/></a>
+  <a href="https://github.com/zyiadelkomando-del" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Ziad%20Ahmed-RREP%2FDATA-0F172A?style=flat-square&logo=github&logoColor=FBBF24" alt="Ziad Ahmed"/></a>
   <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Khaled%20Mohamed-RREP%2FDATA-0F172A?style=flat-square&logo=github&logoColor=FBBF24" alt="Khaled Mohamed"/></a>
 </p>
 
@@ -203,7 +203,7 @@ g++ -std=c++17 RoutingTable.cpp Node.cpp Network.cpp YourModule.cpp test_yourmod
   <b>🟥 Team 4 — Maintenance &amp; Integration</b><br/>
   <a href="https://github.com/ZiadMorsy5" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Ziad%20Morsy-LG%20%26%20Lead-EF4444?style=flat-square&logo=github&logoColor=white" alt="Ziad Morsy"/></a>
   <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Seif%20Ahmed-RERR-0F172A?style=flat-square&logo=github&logoColor=F87171" alt="Seif Ahmed"/></a>
-  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Ziad%20Tarek-RERR-0F172A?style=flat-square&logo=github&logoColor=F87171" alt="Ziad Tarek"/></a>
+  <a href="https://github.com/ZOKSHTAREK" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Ziad%20Tarek-RERR-0F172A?style=flat-square&logo=github&logoColor=F87171" alt="Ziad Tarek"/></a>
   <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Mamdouh%20Khaled-CLI-0F172A?style=flat-square&logo=github&logoColor=F87171" alt="Mamdouh Khaled"/></a>
 </p>
 
