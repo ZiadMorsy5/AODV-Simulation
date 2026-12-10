@@ -179,7 +179,7 @@ g++ -std=c++17 RoutingTable.cpp Node.cpp Network.cpp YourModule.cpp test_yourmod
   <b>🟦 Team 1 — Core &amp; Network Engine</b><br/>
   <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Nader%20Sabry-LG-0EA5E9?style=flat-square&logo=github&logoColor=white" alt="Nader Sabry"/></a>
   <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Noureddine-Core-0F172A?style=flat-square&logo=github&logoColor=38BDF8" alt="Noureddine"/></a>
-  <a href="#_" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Hagar%20Hassan-Core-0F172A?style=flat-square&logo=github&logoColor=38BDF8" alt="Hagar Hassan"/></a>
+  <a href="https://github.com/hagar-17" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Hagar%20Hassan-Core-0F172A?style=flat-square&logo=github&logoColor=38BDF8" alt="Hagar Hassan"/></a>
   <a href="https://github.com/mennaharbyy1-byte" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Menna-Core-0F172A?style=flat-square&logo=github&logoColor=38BDF8" alt="Menna"/></a>
 </p>
 
